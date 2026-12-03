@@ -1,14 +1,11 @@
 content:
   - name: site
-    label: Головна сторінка
     type: file
     path: content/site.yml
     fields:
       - name: hero_title
-        label: Головний заголовок
         type: string
       - name: hero_subtitle
-        label: Підзаголовок
         type: text
 
 settings:
