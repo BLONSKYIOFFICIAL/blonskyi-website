@@ -25,6 +25,6 @@ jobs:
         run: node --check assets/js/main.js
       - name: Validate YAML syntax
         run: |
-          ruby -e 'require "yaml"; ARGV.each { |file| YAML.parse_file(file); puts "Valid YAML: #{file}" }' .pages.yml content/site.yml content/design.yml
+          ruby -e 'require "yaml"; ARGV.each { |file| YAML.parse_file(file); puts "Valid YAML: #{file}" }' .pages.yml content/site.yml content/design.yml content/future.yml
       - name: Check patch whitespace
         run: git diff --check origin/main...HEAD
