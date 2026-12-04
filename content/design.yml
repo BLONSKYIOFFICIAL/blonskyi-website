@@ -1,0 +1,36 @@
+colors:
+  background: "#101722"
+  surface: "#25364f"
+  text: "#f3f0eb"
+  accent: "#b8c5d8"
+  light_background: "#f3f0eb"
+  light_text: "#101722"
+  muted: "#59616c"
+typography:
+  body_font: "DM Sans"
+  display_font: "Playfair Display"
+  base_size: "16px"
+  heading_scale: "normal"
+sections:
+  hero: true
+  story: true
+  context: true
+  music: true
+  release_story: true
+  journey: true
+  gallery: true
+  press: true
+  next: true
+  connect: true
+  motion_enabled: true
+section_order:
+  - hero
+  - story
+  - context
+  - music
+  - release_story
+  - journey
+  - gallery
+  - press
+  - next
+  - connect
