@@ -322,7 +322,22 @@
     if (intro) section.appendChild(createElement("p", "future-section-intro", intro));
 
     const list = createElement("div", "future-card-grid");
-    items.forEach((item) => list.appendChild(itemRenderer(item)));
+    if (items.length) {
+      items.forEach((item) => list.appendChild(itemRenderer(item)));
+    } else {
+      const empty = createElement("article", "future-card future-empty-state");
+      const emptyCopy = {
+        concerts: "Анонси майбутніх концертів з’являться тут. Стеж за оновленнями — скоро буде що оголосити.",
+        tours_ukraine: "Маршрут і міста майбутнього туру Україною з’являться тут.",
+        tours_europe: "Дати та міста європейського туру з’являться тут.",
+        advertising: "Інформація про партнерські формати та рекламні можливості з’явиться тут.",
+        collaborations: "Нові творчі та музичні колаборації з’являться тут."
+      };
+      empty.appendChild(createElement("p", "eyebrow", "COMING SOON"));
+      empty.appendChild(createElement("h3", "", "Готуємо наступний розділ"));
+      empty.appendChild(createElement("p", "", emptyCopy[key] || "Деталі з’являться тут найближчим часом."));
+      list.appendChild(empty);
+    }
     section.appendChild(list);
     return section;
   };
@@ -373,7 +388,9 @@
 
   const addFutureModule = (main, key, config, titleFallback, renderer, visibleItems) => {
     const items = Array.isArray(visibleItems) ? visibleItems : [];
-    if (config.features?.[key] !== true || !items.length) return;
+    // Feature toggle controls section visibility. An empty enabled module still
+    // renders a useful Coming Soon state instead of disappearing from the site.
+    if (config.features?.[key] !== true) return;
     const sectionData = config[key] || {};
     const section = createFutureSection(
       key,
@@ -405,7 +422,11 @@
       if (!main) return;
 
       const published = (items, statuses) => Array.isArray(items)
-        ? items.filter((item) => item && item.visible === true && statuses.includes(item.status))
+        ? items.filter((item) =>
+            item &&
+            item.visible === true &&
+            (!item.status || statuses.includes(item.status))
+          )
         : [];
 
       addFutureModule(main, "concerts", config, "Концерти та квитки", renderEventCard,
