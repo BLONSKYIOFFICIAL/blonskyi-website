@@ -6,7 +6,7 @@ site:
 hero:
   eyebrow: "УКРАЇНСЬКИЙ НЕЗАЛЕЖНИЙ АРТИСТ ТЕСТ "
   title: "ІСТОРІЯ ТЕСТ "
-  title_line2: ТРИВАЄ -----
+  title_line2: ТРИВАЄ -----==
   subtitle: |-
     Музика, досвід, моменти та шлях,
     який ще тільки набуває форми. ТЕСТ 
@@ -114,5 +114,4 @@ links:
 images:
   hero: /assets/uploads/BLONSKYI_Website_Hero_2560x1440.jpg
   story: /assets/uploads/BLONSKYI_Website_Hero_2560x1440.jpg
-  cover: /assets/uploads/BLONSKYI_Website_Hero_2560x1440.jpg
   cover: /assets/uploads/BLONSKYI_Website_Hero_2560x1440.jpg
