@@ -1,13 +1,128 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
 content:
   - name: site
+    label: "Контент сайту BLONSKYI"
     type: file
     path: content/site.yml
+    format: yaml
     fields:
-      - name: hero_title
-        type: string
-      - name: hero_subtitle
-        type: text
-
-settings:
-  content:
-    merge: true
+      - name: site
+        label: "SEO та назва сайту"
+        type: object
+        fields:
+          - { name: title, label: "Назва вкладки браузера", type: string }
+          - { name: description, label: "Опис сайту для Google", type: text }
+      - name: hero
+        label: "Головний екран"
+        type: object
+        fields:
+          - { name: eyebrow, label: "Малий напис", type: string }
+          - { name: title, label: "Перший рядок заголовка", type: string }
+          - { name: title_line2, label: "Другий рядок заголовка", type: string }
+          - { name: subtitle, label: "Підзаголовок", type: text }
+          - { name: primary_label, label: "Текст головної кнопки", type: string }
+          - { name: primary_url, label: "Посилання головної кнопки", type: string }
+          - { name: secondary_label, label: "Текст другого посилання", type: string }
+          - { name: secondary_url, label: "Посилання другого пункту", type: string }
+          - { name: bottom_left, label: "Нижній напис ліворуч", type: string }
+          - { name: bottom_right, label: "Нижній напис праворуч", type: string }
+      - name: story
+        label: "Знайомство"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок (дозволено HTML для курсиву/переносу)", type: text }
+          - { name: paragraph1, label: "Абзац 1", type: text }
+          - { name: paragraph2, label: "Абзац 2", type: text }
+      - name: context
+        label: "Контекст і шлях"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок", type: text }
+          - { name: paragraph1, label: "Абзац 1", type: text }
+          - { name: paragraph2, label: "Абзац 2", type: text }
+      - name: music
+        label: "Музика та реліз"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок", type: text }
+          - { name: intro, label: "Опис музики", type: text }
+          - { name: release_kicker, label: "Малий напис релізу", type: string }
+          - { name: release_title, label: "Назва релізу", type: string }
+          - { name: release_description, label: "Опис релізу", type: text }
+      - name: release_story
+        label: "Історія пісні «Після Опівночі»"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок", type: text }
+          - { name: paragraph1, label: "Абзац 1", type: text }
+          - { name: paragraph2, label: "Абзац 2", type: text }
+          - { name: step1_title, label: "Етап 1 — назва", type: string }
+          - { name: step1_text, label: "Етап 1 — опис", type: text }
+          - { name: step2_title, label: "Етап 2 — назва", type: string }
+          - { name: step2_text, label: "Етап 2 — опис", type: text }
+          - { name: step3_title, label: "Етап 3 — назва", type: string }
+          - { name: step3_text, label: "Етап 3 — опис", type: text }
+          - { name: step4_title, label: "Етап 4 — назва", type: string }
+          - { name: step4_text, label: "Етап 4 — опис", type: text }
+      - name: journey
+        label: "Сьогодення та шлях"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок", type: text }
+          - { name: paragraph1, label: "Абзац 1", type: text }
+          - { name: paragraph2, label: "Абзац 2", type: text }
+      - name: gallery
+        label: "Візуальний світ"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок галереї", type: text }
+      - name: press
+        label: "Публікації в медіа"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок", type: text }
+          - { name: article1_source, label: "Видання 1", type: string }
+          - { name: article1_title, label: "Заголовок публікації 1", type: text }
+          - { name: article1_url, label: "Посилання на публікацію 1", type: string }
+          - { name: article2_source, label: "Видання 2", type: string }
+          - { name: article2_title, label: "Заголовок публікації 2", type: text }
+          - { name: article2_url, label: "Посилання на публікацію 2", type: string }
+      - name: next
+        label: "Наступний розділ"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок", type: text }
+          - { name: text, label: "Текст", type: text }
+      - name: connect
+        label: "Контакти та фінальний блок"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок", type: text }
+          - { name: text, label: "Опис", type: text }
+      - name: links
+        label: "Посилання та соцмережі"
+        type: object
+        fields:
+          - { name: spotify, label: "Spotify", type: string }
+          - { name: youtube_music, label: "YouTube Music", type: string }
+          - { name: apple_music, label: "Apple Music", type: string }
+          - { name: instagram, label: "Instagram", type: string }
+          - { name: tiktok, label: "TikTok", type: string }
+          - { name: youtube, label: "YouTube", type: string }
+          - { name: telegram, label: "Telegram", type: string }
+          - { name: donatello, label: "Donatello", type: string }
+          - { name: email, label: "Електронна пошта", type: string }
+      - name: images
+        label: "Фотографії та обкладинки"
+        type: object
+        fields:
+          - { name: hero, label: "Головне фото / портрет", type: image }
+          - { name: story, label: "Фото для розділу знайомства", type: image }
+          - { name: cover, label: "Обкладинка релізу", type: image }
+          - { name: journey, label: "Фото для розділу сьогодення", type: image }
+          - { name: gallery1, label: "Галерея — фото 1", type: image }
+          - { name: gallery2, label: "Галерея — фото 2", type: image }
+          - { name: gallery3, label: "Галерея — фото 3", type: image }
+          - { name: gallery4, label: "Галерея — фото 4", type: image }
