@@ -736,3 +736,42 @@ footer { flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) {
   .site-reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* BLONSKYI media, social and Instagram modules */
+.youtube-feature,.instagram-section{padding:clamp(58px,8vw,120px) clamp(20px,5vw,80px);overflow:hidden}
+.youtube-feature{background:#18263a;color:#f3f0eb}
+.youtube-feature-heading,.instagram-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin:34px 0 38px}
+.youtube-feature h2,.instagram-heading h2{font-size:clamp(2.7rem,6vw,5.7rem);line-height:1;letter-spacing:-.06em;margin:0;text-wrap:balance}
+.youtube-feature h2 em,.instagram-heading h2 em{font-family:"Playfair Display",serif;font-weight:500}
+.youtube-player-wrap{position:relative;width:100%;aspect-ratio:16/9;max-height:780px;background:#080d14;border:1px solid rgba(255,255,255,.12);border-radius:4px;overflow:hidden}
+.youtube-player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.youtube-open{flex:0 0 auto;gap:10px}
+.instagram-section{background:#101722;color:#f3f0eb}
+.instagram-heading{margin-bottom:34px}
+.instagram-feed-shell{width:100%;min-width:0;min-height:180px}
+.instagram-feed-shell behold-widget{display:block;width:100%;min-height:180px}
+.instagram-feed-fallback{display:flex;align-items:center;gap:20px;padding:28px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.035);border-radius:8px}
+.instagram-fallback-mark{display:grid;place-items:center;width:56px;height:56px;flex:0 0 56px;border:1px solid rgba(255,255,255,.55);border-radius:17px;font-size:2rem}
+.instagram-feed-fallback strong{font-size:1.05rem}
+.instagram-feed-fallback p{margin:5px 0 0;color:#b9c2cf;font-size:.92rem}
+.press-list{margin-top:38px}
+.press-list a{min-height:130px;gap:24px;padding:28px 0;border-top:1px solid rgba(16,23,34,.18);transition:padding .22s ease,color .22s ease}
+.press-list a:last-child{border-bottom:1px solid rgba(16,23,34,.18)}
+.press-list a:hover{padding-left:12px;color:#405777}
+.press-list .eyebrow{display:block;margin-bottom:10px;color:#687487}
+.press-list h3{max-width:900px;margin:0;font-size:clamp(1.15rem,2.1vw,1.65rem);line-height:1.35;letter-spacing:-.025em}
+.press-list .arrow{font-size:1.5rem;flex:0 0 auto}
+.social-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px}
+.social-card{display:flex;align-items:center;gap:16px;min-width:0;min-height:104px;padding:20px 22px;border:1px solid rgba(255,255,255,.17);border-radius:8px;background:rgba(255,255,255,.035);transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.social-card:hover{transform:translateY(-4px);border-color:rgba(184,197,216,.72);background:rgba(184,197,216,.09)}
+.social-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border:1px solid rgba(255,255,255,.22);border-radius:14px;color:#dce5f2;font-size:1.65rem}
+.social-icon svg{display:block;width:23px;height:23px}
+.social-copy{display:flex;flex-direction:column;min-width:0;gap:3px}
+.social-copy strong{font-size:1rem;line-height:1.3}
+.social-copy small{font-size:.76rem;color:#aeb9c8;overflow-wrap:anywhere}
+.social-arrow{margin-left:auto;align-self:flex-start;color:#b8c5d8;font-size:1.1rem}
+.social-card[hidden],[data-cms-href][hidden]{display:none!important}
+a:focus-visible,button:focus-visible{outline:3px solid #91bfff;outline-offset:4px}
+@media(max-width:850px){.social-links{grid-template-columns:repeat(2,minmax(0,1fr))}.youtube-feature-heading,.instagram-heading{align-items:flex-start;flex-direction:column}.youtube-open{align-self:flex-start}}
+@media(max-width:620px){.youtube-feature,.instagram-section{padding:58px 20px}.youtube-feature-heading,.instagram-heading{gap:22px;margin:28px 0}.youtube-feature h2,.instagram-heading h2{font-size:clamp(2.45rem,11.5vw,3.8rem)}.youtube-player-wrap{border-radius:2px}.instagram-feed-fallback{padding:20px;align-items:flex-start}.instagram-fallback-mark{width:46px;height:46px;flex-basis:46px}.social-links{grid-template-columns:minmax(0,1fr);gap:11px}.social-card{min-height:86px;padding:17px 18px}}
+@media(prefers-reduced-motion:reduce){.social-card,.press-list a{transition:none}}
