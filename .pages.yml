@@ -126,6 +126,7 @@ content:
           - { name: gallery2, label: "Галерея — фото 2", type: image }
           - { name: gallery3, label: "Галерея — фото 3", type: image }
           - { name: gallery4, label: "Галерея — фото 4", type: image }
+          - { name: social_preview, label: "Зображення для прев’ю в соцмережах", type: image }
 
   - name: design
     label: "Оформлення та структура сайту"
