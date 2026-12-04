@@ -181,7 +181,7 @@
       visibleNumber += 1;
       const label = document.querySelector(`[data-section-number="${key}"]`);
       if (label) {
-        label.textContent = label.textContent.replace(/^\\d{2}/, String(visibleNumber).padStart(2, "0"));
+        label.textContent = label.textContent.replace(/^\d{2}/, String(visibleNumber).padStart(2, "0"));
       }
     });
   };
