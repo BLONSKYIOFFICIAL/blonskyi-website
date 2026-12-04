@@ -412,6 +412,12 @@
       addFutureModule(main, "collaborations", config, "Колаборації",
         (item) => renderSimpleCard(item, "collaborations"), visible(config.collaborations?.projects));
 
+      document.querySelectorAll("[data-future-link]").forEach((link) => {
+        const key = link.dataset.futureLink;
+        const section = document.querySelector(`main > [data-section="${key}"]`);
+        link.hidden = !section || section.hidden;
+      });
+
       window.BLONSKYI_FUTURE_CONTACTS = {
         advertising: config.advertising?.contact_email || "",
         collaborations: config.collaborations?.contact_email || ""
