@@ -190,3 +190,211 @@ footer { color: var(--site-accent); }
   color: var(--site-text);
 }
 .image-caption { color: var(--site-text); }
+
+
+
+/* BLONSKYI — visual builder, responsive presets and future modules */
+:root {
+  --site-motion-duration: 700ms;
+  --site-copy-width: 680px;
+}
+body { font-family: var(--site-body-font, "DM Sans", sans-serif); }
+.site-header { color: var(--site-text); }
+.main-nav a { color: inherit; }
+.main-nav a:hover,
+.platform-links a:hover,
+.social-links a:hover { color: var(--site-accent); }
+.section-light,
+.section-light h1,
+.section-light h2,
+.section-light h3,
+.section-light a { color: var(--site-light-text); }
+.story-panel,
+.after-midnight,
+.connect,
+.visual-world { color: var(--site-text); }
+.hero,
+.visual-world { background: var(--site-bg); }
+.hero h1,
+.intro-grid h2,
+.music-heading h2,
+.press h2,
+.visual-world h2,
+.present-text h2,
+.next-chapter h2,
+.connect h2,
+.story-content h2,
+.after-midnight h2 {
+  font-family: var(--site-body-font, "DM Sans", sans-serif);
+}
+.prose,
+.story-content > p:not(.eyebrow),
+.present-text > p:not(.eyebrow),
+.connect-top > p:last-child,
+.future-section-intro {
+  max-width: var(--site-copy-width);
+}
+html[data-text-width="narrow"] { --site-copy-width: 560px; }
+html[data-text-width="standard"] { --site-copy-width: 680px; }
+html[data-text-width="wide"] { --site-copy-width: 820px; }
+
+html[data-heading-scale="compact"] .hero h1 {
+  font-size: clamp(3.5rem, 8.5vw, 7.5rem);
+}
+html[data-heading-scale="editorial"] .hero h1 {
+  font-size: clamp(4.3rem, 10.5vw, 9.4rem);
+}
+html[data-heading-scale="large"] .hero h1 {
+  font-size: clamp(4.6rem, 11.5vw, 10rem);
+}
+html[data-heading-scale="compact"] .intro-grid h2,
+html[data-heading-scale="compact"] .music-heading h2,
+html[data-heading-scale="compact"] .press h2,
+html[data-heading-scale="compact"] .visual-world h2,
+html[data-heading-scale="compact"] .present-text h2,
+html[data-heading-scale="compact"] .next-chapter h2,
+html[data-heading-scale="compact"] .connect h2,
+html[data-heading-scale="compact"] .story-content h2,
+html[data-heading-scale="compact"] .after-midnight h2 {
+  font-size: clamp(2.5rem, 5.3vw, 5.2rem);
+}
+html[data-heading-scale="editorial"] .intro-grid h2,
+html[data-heading-scale="editorial"] .music-heading h2,
+html[data-heading-scale="editorial"] .press h2,
+html[data-heading-scale="editorial"] .visual-world h2,
+html[data-heading-scale="editorial"] .present-text h2,
+html[data-heading-scale="editorial"] .next-chapter h2,
+html[data-heading-scale="editorial"] .connect h2,
+html[data-heading-scale="editorial"] .story-content h2,
+html[data-heading-scale="editorial"] .after-midnight h2 {
+  font-size: clamp(3rem, 6.3vw, 6.2rem);
+}
+html[data-heading-scale="large"] .intro-grid h2,
+html[data-heading-scale="large"] .music-heading h2,
+html[data-heading-scale="large"] .press h2,
+html[data-heading-scale="large"] .visual-world h2,
+html[data-heading-scale="large"] .present-text h2,
+html[data-heading-scale="large"] .next-chapter h2,
+html[data-heading-scale="large"] .connect h2,
+html[data-heading-scale="large"] .story-content h2,
+html[data-heading-scale="large"] .after-midnight h2 {
+  font-size: clamp(3.2rem, 6.8vw, 6.7rem);
+}
+
+html[data-motion-style="fade"] .site-reveal {
+  transform: none;
+}
+.site-reveal {
+  transition-duration: var(--site-motion-duration);
+}
+html[data-hover-effects="off"] a,
+html[data-hover-effects="off"] button {
+  transition: none !important;
+}
+html[data-hover-effects="off"] a:hover,
+html[data-hover-effects="off"] button:hover {
+  transform: none !important;
+}
+
+.future-section {
+  padding: 8vw 5vw;
+  background: var(--site-light-bg);
+  color: var(--site-light-text);
+}
+.future-section[hidden] { display: none !important; }
+.future-section-heading {
+  max-width: 900px;
+  margin: 0 0 22px;
+  font-family: var(--site-display-font, "Playfair Display", serif);
+  font-size: clamp(2.6rem, 6vw, 5.8rem);
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+.future-section-intro {
+  color: var(--site-muted);
+  line-height: 1.7;
+  margin-bottom: 38px;
+}
+.future-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.future-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid color-mix(in srgb, var(--site-light-text) 18%, transparent);
+  background: color-mix(in srgb, var(--site-light-bg) 92%, var(--site-accent));
+}
+.future-card h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+.future-card p { margin: 0; line-height: 1.6; color: var(--site-muted); }
+.future-card .eyebrow {
+  color: var(--site-muted);
+  font-size: .7rem;
+  letter-spacing: .12em;
+}
+.future-card-link {
+  display: inline-flex;
+  margin-top: auto;
+  padding-top: 12px;
+  font-weight: 700;
+  border-bottom: 1px solid currentColor;
+}
+.future-status {
+  display: inline-block;
+  padding: 7px 10px;
+  border: 1px solid currentColor;
+  font-size: .75rem;
+}
+.future-date-list {
+  width: 100%;
+  padding-left: 18px;
+  color: var(--site-muted);
+}
+.future-date-list li { padding: 7px 0; }
+.future-date-list .future-card-link { margin-left: 8px; padding-top: 0; }
+@media (max-width: 850px) {
+  .future-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .future-section { padding: 65px 5vw; }
+  .future-card-grid { grid-template-columns: 1fr; }
+  html[data-heading-scale="compact"] .hero h1 { font-size: clamp(3.5rem, 16.5vw, 5.2rem); }
+  html[data-heading-scale="editorial"] .hero h1 { font-size: clamp(4.2rem, 20vw, 6.2rem); }
+  html[data-heading-scale="large"] .hero h1 { font-size: clamp(4.5rem, 21.5vw, 6.7rem); }
+  html[data-heading-scale="compact"] .intro-grid h2,
+  html[data-heading-scale="compact"] .music-heading h2,
+  html[data-heading-scale="compact"] .press h2,
+  html[data-heading-scale="compact"] .visual-world h2,
+  html[data-heading-scale="compact"] .present-text h2,
+  html[data-heading-scale="compact"] .next-chapter h2,
+  html[data-heading-scale="compact"] .connect h2,
+  html[data-heading-scale="compact"] .story-content h2,
+  html[data-heading-scale="compact"] .after-midnight h2 { font-size: clamp(2.4rem, 11.5vw, 3.8rem); }
+  html[data-heading-scale="editorial"] .intro-grid h2,
+  html[data-heading-scale="editorial"] .music-heading h2,
+  html[data-heading-scale="editorial"] .press h2,
+  html[data-heading-scale="editorial"] .visual-world h2,
+  html[data-heading-scale="editorial"] .present-text h2,
+  html[data-heading-scale="editorial"] .next-chapter h2,
+  html[data-heading-scale="editorial"] .connect h2,
+  html[data-heading-scale="editorial"] .story-content h2,
+  html[data-heading-scale="editorial"] .after-midnight h2 { font-size: clamp(2.9rem, 14vw, 4.5rem); }
+  html[data-heading-scale="large"] .intro-grid h2,
+  html[data-heading-scale="large"] .music-heading h2,
+  html[data-heading-scale="large"] .press h2,
+  html[data-heading-scale="large"] .visual-world h2,
+  html[data-heading-scale="large"] .present-text h2,
+  html[data-heading-scale="large"] .next-chapter h2,
+  html[data-heading-scale="large"] .connect h2,
+  html[data-heading-scale="large"] .story-content h2,
+  html[data-heading-scale="large"] .after-midnight h2 { font-size: clamp(3.1rem, 15vw, 4.8rem); }
+}
