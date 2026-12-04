@@ -11,7 +11,12 @@ concerts:
 tours_ukraine:
   heading: Тур Україною
   intro: Майбутні концерти та зустрічі в містах України.
-  items: []
+  items:
+    - title: ттт
+      year: 2027
+      cities: []
+      visible: true
+      dates: []
 tours_europe:
   heading: Європейський тур
   intro: Майбутні виступи BLONSKYI в містах Європи.
