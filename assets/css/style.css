@@ -148,3 +148,16 @@ html[data-motion="off"] *::after {
 
 /* Keep CMS-hidden sections hidden even when a section has a display rule. */
 [hidden] { display: none !important; }
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 5vw;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--site-light-bg, #f3f0eb);
+  color: var(--site-bg, #101722);
+  font-weight: 700;
+}
+.skip-link:focus { top: 12px; }
