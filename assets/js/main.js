@@ -382,6 +382,17 @@
       items,
       (item) => renderer(item)
     );
+
+    const contactEmail = sectionData.contact_email;
+    if (typeof contactEmail === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+      const contact = createElement("a", "future-contact-link", "Запити та співпраця ↗");
+      contact.href = `mailto:${contactEmail}`;
+      section.appendChild(contact);
+    }
+    if (key === "advertising" && sectionData.media_kit_url) {
+      addExternalLink(section, sectionData.media_kit_url, "Медіакіт ↗");
+    }
+
     section.hidden = false;
     section.setAttribute("aria-hidden", "false");
     main.appendChild(section);
@@ -393,24 +404,24 @@
       const main = document.querySelector("main");
       if (!main) return;
 
-      const visible = (items) => Array.isArray(items)
-        ? items.filter((item) => item && item.visible === true)
+      const published = (items, statuses) => Array.isArray(items)
+        ? items.filter((item) => item && item.visible === true && statuses.includes(item.status))
         : [];
 
       addFutureModule(main, "concerts", config, "Концерти та квитки", renderEventCard,
-        visible(config.concerts?.items));
+        published(config.concerts?.items, ["announced", "sold_out", "cancelled"]));
 
       addFutureModule(main, "tours_ukraine", config, "Тур Україною",
-        (item) => renderTourCard(item, false), visible(config.tours_ukraine?.items));
+        (item) => renderTourCard(item, false), published(config.tours_ukraine?.items, ["announced", "completed"]));
 
       addFutureModule(main, "tours_europe", config, "Тур Європою",
-        (item) => renderTourCard(item, true), visible(config.tours_europe?.items));
+        (item) => renderTourCard(item, true), published(config.tours_europe?.items, ["announced", "completed"]));
 
       addFutureModule(main, "advertising", config, "Реклама та партнерство",
-        (item) => renderSimpleCard(item, "advertising"), visible(config.advertising?.offers));
+        (item) => renderSimpleCard(item, "advertising"), published(config.advertising?.offers, ["available"]));
 
       addFutureModule(main, "collaborations", config, "Колаборації",
-        (item) => renderSimpleCard(item, "collaborations"), visible(config.collaborations?.projects));
+        (item) => renderSimpleCard(item, "collaborations"), published(config.collaborations?.projects, ["active", "completed"]));
 
       document.querySelectorAll("[data-future-link]").forEach((link) => {
         const key = link.dataset.futureLink;
