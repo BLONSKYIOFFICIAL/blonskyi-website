@@ -95,7 +95,7 @@
           structuredData.name = "BLONSKYI";
           structuredData.url = canonicalUrl;
           structuredData.sameAs = Object.values(data.links || {}).filter(
-            (value) => typeof value === "string" && /^https?:\\/\\//i.test(value)
+            (value) => typeof value === "string" && (value.startsWith("https://") || value.startsWith("http://"))
           );
           structuredDataElement.textContent = JSON.stringify(structuredData);
         } catch (schemaError) {
