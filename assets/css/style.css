@@ -145,3 +145,6 @@ html[data-motion="off"] *::after {
   }
   .site-reveal { opacity: 1; transform: none; }
 }
+
+/* Keep CMS-hidden sections hidden even when a section has a display rule. */
+[hidden] { display: none !important; }
