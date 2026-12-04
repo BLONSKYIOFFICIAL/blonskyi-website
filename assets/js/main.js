@@ -1,14 +1,26 @@
 
 (() => {
-  const repoName = "blonskyi-website";
-  const firstPathPart = location.pathname.split("/").filter(Boolean)[0];
-  const basePath = firstPathPart === repoName ? `/${repoName}/` : "/";
+  "use strict";
 
-  const getPath = (obj, path) =>
-    path.split(".").reduce((value, key) => value?.[key], obj);
+  const repoName = "blonskyi-website";
+  const pathParts = location.pathname.split("/").filter(Boolean);
+  const basePath = pathParts[0] === repoName
+    ? `/${repoName}/`
+    : "/";
+
+  const getPath = (obj, path) => {
+    if (!path) return undefined;
+    return path.split(".").reduce(
+      (value, key) => value?.[key],
+      obj
+    );
+  };
 
   const resolveAsset = (path) => {
-    if (/^(https?:|data:)/i.test(path)) return path;
+    if (!path) return "";
+    if (/^(https?:|data:|mailto:|tel:|#)/i.test(path)) {
+      return path;
+    }
     return basePath + path.replace(/^\/+/, "");
   };
 
@@ -20,11 +32,11 @@
       );
 
       if (!response.ok) {
-        throw new Error("Не вдалося завантажити content/site.yml");
+        throw new Error("Failed to load content/site.yml: " + response.status);
       }
 
       if (typeof jsyaml === "undefined") {
-        throw new Error("YAML-бібліотеку не завантажено");
+        throw new Error("YAML library is not available");
       }
 
       const data = jsyaml.load(await response.text()) || {};
@@ -41,7 +53,7 @@
 
       document.querySelectorAll("[data-cms-href]").forEach((el) => {
         const value = getPath(data, el.dataset.cmsHref);
-        if (value) el.href = value;
+        if (value) el.href = resolveAsset(value);
       });
 
       document.querySelectorAll("[data-cms-image]").forEach((el) => {
@@ -57,7 +69,7 @@
         };
 
         el.onerror = () => {
-          console.error("Не вдалося завантажити зображення:", el.src);
+          console.error("Image failed to load:", el.src);
         };
 
         el.src = resolveAsset(value);
@@ -72,8 +84,10 @@
           ?.setAttribute("content", data.site.description);
       }
 
+      console.info("BLONSKYI CMS content loaded successfully.");
+
     } catch (error) {
-      console.error("BLONSKYI CMS:", error);
+      console.error("BLONSKYI CMS error:", error);
     }
   }
 
@@ -97,7 +111,10 @@
   }
 
   const year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 
   loadSiteContent();
 })();
+
