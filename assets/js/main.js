@@ -193,7 +193,7 @@
       root.style.setProperty("--site-body-font", `"${bodyFont}", sans-serif`);
       root.style.setProperty("--site-display-font", `"${displayFont}", serif`);
       root.style.setProperty("--site-base-size", baseSize);
-      root.style.setProperty("--site-heading-scale", headingScale);
+      root.setAttribute("data-heading-scale", typography.heading_scale || "normal");
       loadFontStylesheet(bodyFont, displayFont);
 
       setMeta('meta[name="theme-color"]', "content", safeColor(colors.background, "#101722"));
