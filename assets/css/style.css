@@ -398,3 +398,25 @@ html[data-hover-effects="off"] button:hover {
   html[data-heading-scale="large"] .story-content h2,
   html[data-heading-scale="large"] .after-midnight h2 { font-size: clamp(3.1rem, 15vw, 4.8rem); }
 }
+
+
+/* Theme-aware details and future module contact links */
+.main-nav { background: var(--site-bg); }
+.hero-image,
+.story-image,
+.present-image,
+.gallery-item {
+  background: var(--site-surface);
+}
+.timeline { border-top-color: color-mix(in srgb, var(--site-text) 24%, transparent); }
+.section-label { color: var(--site-muted); }
+.after-midnight .section-label,
+.visual-world .section-label,
+.connect .section-label { color: var(--site-accent); }
+.future-contact-link {
+  display: inline-flex;
+  margin-top: 28px;
+  padding: 12px 0;
+  border-bottom: 1px solid currentColor;
+  font-weight: 700;
+}
