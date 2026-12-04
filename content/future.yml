@@ -1,34 +1,29 @@
 features:
-  concerts: false
-  tours_ukraine: false
-  tours_europe: false
-  advertising: false
-  collaborations: false
-
+  concerts: true
+  tours_ukraine: true
+  tours_europe: true
+  advertising: true
+  collaborations: true
 concerts:
-  heading: "Концерти та зустрічі"
-  intro: "Інформація про майбутні виступи BLONSKYI."
+  heading: Концерти та зустрічі
+  intro: Інформація про майбутні виступи BLONSKYI.
   items: []
-
 tours_ukraine:
-  heading: "Тур Україною"
-  intro: "Майбутні концерти та зустрічі в містах України."
+  heading: Тур Україною
+  intro: Майбутні концерти та зустрічі в містах України.
   items: []
-
 tours_europe:
-  heading: "Європейський тур"
-  intro: "Майбутні виступи BLONSKYI в містах Європи."
+  heading: Європейський тур
+  intro: Майбутні виступи BLONSKYI в містах Європи.
   items: []
-
 advertising:
-  heading: "Реклама та партнерство"
-  intro: "Можливості для брендів, медіа та партнерських проєктів."
-  contact_email: "blonskyipavlo@gmail.com"
+  heading: Реклама та партнерство
+  intro: Можливості для брендів, медіа та партнерських проєктів.
+  contact_email: blonskyipavlo@gmail.com
   media_kit_url: ""
   offers: []
-
 collaborations:
-  heading: "Колаборації"
-  intro: "Музичні, творчі та спеціальні спільні проєкти."
-  contact_email: "blonskyipavlo@gmail.com"
+  heading: Колаборації
+  intro: Музичні, творчі та спеціальні спільні проєкти.
+  contact_email: blonskyipavlo@gmail.com
   projects: []
