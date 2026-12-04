@@ -15,7 +15,7 @@ tours_ukraine:
     - title: ттт
       year: 2027
       cities: []
-      visible: true
+      visible: false
       dates: []
 tours_europe:
   heading: Європейський тур
