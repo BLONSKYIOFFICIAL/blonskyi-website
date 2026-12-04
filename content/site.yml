@@ -1,4 +1,5 @@
 site:
+cms-integration
   title: BLONSKYI — історія триває
   description: >-
     BLONSKYI — український незалежний артист. Музика, історія, творчість і шлях,
@@ -114,4 +115,5 @@ links:
 images:
   hero: /assets/uploads/BLONSKYI_Website_Hero_2560x1440.jpg
   story: /assets/uploads/BLONSKYI_Website_Hero_2560x1440.jpg
+  cover: /assets/uploads/BLONSKYI_Website_Hero_2560x1440.jpg
   cover: /assets/uploads/BLONSKYI_Website_Hero_2560x1440.jpg
