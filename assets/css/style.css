@@ -775,3 +775,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #91bfff;outline-offset:4p
 @media(max-width:850px){.social-links{grid-template-columns:repeat(2,minmax(0,1fr))}.youtube-feature-heading,.instagram-heading{align-items:flex-start;flex-direction:column}.youtube-open{align-self:flex-start}}
 @media(max-width:620px){.youtube-feature,.instagram-section{padding:58px 20px}.youtube-feature-heading,.instagram-heading{gap:22px;margin:28px 0}.youtube-feature h2,.instagram-heading h2{font-size:clamp(2.45rem,11.5vw,3.8rem)}.youtube-player-wrap{border-radius:2px}.instagram-feed-fallback{padding:20px;align-items:flex-start}.instagram-fallback-mark{width:46px;height:46px;flex-basis:46px}.social-links{grid-template-columns:minmax(0,1fr);gap:11px}.social-card{min-height:86px;padding:17px 18px}}
 @media(prefers-reduced-motion:reduce){.social-card,.press-list a{transition:none}}
+
+#press > h2{max-width:1000px;font-size:clamp(2.7rem,6vw,5.7rem);line-height:1;letter-spacing:-.06em;text-wrap:balance;margin:0 0 38px}
+@media(max-width:620px){#press > h2{font-size:clamp(2.35rem,11.5vw,3.8rem);line-height:1.04;margin-bottom:30px}}
