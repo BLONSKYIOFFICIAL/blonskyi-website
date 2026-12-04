@@ -50,8 +50,37 @@
 
       document.querySelectorAll("[data-cms-href]").forEach((element) => {
         const value = getPath(data, element.dataset.cmsHref);
-        if (value) element.href = resolveAsset(value);
+        const valid = typeof value === "string" && /^(https?:\/\/|mailto:|tel:|#)/i.test(value.trim());
+        if (valid) {
+          element.href = resolveAsset(value.trim());
+          element.hidden = false;
+          element.removeAttribute("aria-hidden");
+        } else {
+          element.hidden = true;
+          element.setAttribute("aria-hidden", "true");
+        }
       });
+
+      const instagramFeedId = typeof data.links?.instagram_feed_id === "string"
+        ? data.links.instagram_feed_id.trim()
+        : "";
+      if (/^[A-Za-z0-9_-]{8,64}$/.test(instagramFeedId)) {
+        const widget = document.getElementById("blonskyi-instagram-feed");
+        const shell = document.getElementById("instagram-feed-shell");
+        const fallback = document.getElementById("instagram-feed-fallback");
+        if (widget && shell) {
+          widget.setAttribute("feed-id", instagramFeedId);
+          shell.hidden = false;
+          if (fallback) fallback.hidden = true;
+          if (!document.querySelector('script[data-behold-widget]')) {
+            const script = document.createElement("script");
+            script.type = "module";
+            script.src = "https://w.behold.so/widget.js";
+            script.dataset.beholdWidget = "true";
+            document.head.appendChild(script);
+          }
+        }
+      }
 
       document.querySelectorAll("[data-cms-image]").forEach((element) => {
         const value = getPath(data, element.dataset.cmsImage);
@@ -161,8 +190,8 @@
   const allowedSizes = ["14px", "15px", "16px", "17px", "18px", "20px"];
   const headingScales = ["compact", "balanced", "editorial", "large"];
   const sectionKeys = [
-    "hero", "story", "context", "music", "release_story", "journey",
-    "gallery", "press", "next", "connect", "concerts", "tours_ukraine",
+    "hero", "story", "context", "music", "youtube_video", "release_story", "journey",
+    "gallery", "instagram", "press", "next", "connect", "concerts", "tours_ukraine",
     "tours_europe", "advertising", "collaborations"
   ];
   const futureModuleKeys = [
@@ -205,7 +234,7 @@
 
   const setSectionVisibility = (design) => {
     const settings = design.sections || {};
-    sectionKeys.slice(0, 10).forEach((key) => {
+    sectionKeys.filter((key) => !futureModuleKeys.includes(key)).forEach((key) => {
       const section = document.querySelector(`main > [data-section="${key}"]`);
       if (section) {
         const visible = settings[key] !== false;
