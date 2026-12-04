@@ -1,4 +1,4 @@
-palette: midnight
+palette: lavender
 custom_colors_enabled: false
 colors:
   background: "#101722"
@@ -9,9 +9,9 @@ colors:
   light_text: "#101722"
   muted: "#59616c"
 typography:
-  body_font: "DM Sans"
-  display_font: "Playfair Display"
-  base_size: "16px"
+  body_font: DM Sans
+  display_font: Playfair Display
+  base_size: 16px
   heading_scale: balanced
   text_width: standard
 sections:
