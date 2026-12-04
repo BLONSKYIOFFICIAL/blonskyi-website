@@ -50,8 +50,37 @@
 
       document.querySelectorAll("[data-cms-href]").forEach((element) => {
         const value = getPath(data, element.dataset.cmsHref);
-        if (value) element.href = resolveAsset(value);
+        const valid = typeof value === "string" && /^(https?:\\/\\/|mailto:|tel:|#)/i.test(value.trim());
+        if (valid) {
+          element.href = resolveAsset(value.trim());
+          element.hidden = false;
+          element.removeAttribute("aria-hidden");
+        } else {
+          element.hidden = true;
+          element.setAttribute("aria-hidden", "true");
+        }
       });
+
+      const instagramFeedId = typeof data.links?.instagram_feed_id === "string"
+        ? data.links.instagram_feed_id.trim()
+        : "";
+      if (/^[A-Za-z0-9_-]{8,64}$/.test(instagramFeedId)) {
+        const widget = document.getElementById("blonskyi-instagram-feed");
+        const shell = document.getElementById("instagram-feed-shell");
+        const fallback = document.getElementById("instagram-feed-fallback");
+        if (widget && shell) {
+          widget.setAttribute("feed-id", instagramFeedId);
+          shell.hidden = false;
+          if (fallback) fallback.hidden = true;
+          if (!document.querySelector('script[data-behold-widget]')) {
+            const script = document.createElement("script");
+            script.type = "module";
+            script.src = "https://w.behold.so/widget.js";
+            script.dataset.beholdWidget = "true";
+            document.head.appendChild(script);
+          }
+        }
+      }
 
       document.querySelectorAll("[data-cms-image]").forEach((element) => {
         const value = getPath(data, element.dataset.cmsImage);
