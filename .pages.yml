@@ -126,3 +126,302 @@ content:
           - { name: gallery2, label: "Галерея — фото 2", type: image }
           - { name: gallery3, label: "Галерея — фото 3", type: image }
           - { name: gallery4, label: "Галерея — фото 4", type: image }
+          - { name: social_preview, label: "Зображення для прев’ю в соцмережах", type: image }
+
+  - name: design
+    label: "Конструктор оформлення сайту"
+    type: file
+    path: content/design.yml
+    format: yaml
+    fields:
+      - name: palette
+        label: "Готова кольорова палітра"
+        type: select
+        description: "Обери готову узгоджену палітру. Для власних кольорів увімкни режим нижче."
+        options:
+          values:
+            - { value: midnight, label: "🌑 Midnight — темно-синя (поточна)" }
+            - { value: monochrome, label: "⚫ Monochrome — чорно-біла" }
+            - { value: warm, label: "🟤 Warm — тепла нейтральна" }
+            - { value: electric, label: "🔹 Electric — холодний контраст" }
+            - { value: forest, label: "🌿 Forest — глибока зелена" }
+            - { value: lavender, label: "🪻 Lavender — графіт і лаванда" }
+            - { value: custom, label: "🎨 Custom — власні кольори нижче" }
+      - name: custom_colors_enabled
+        label: "Використовувати власні кольори замість палітри"
+        type: boolean
+        description: "Увімкни, щоб застосувати HEX-кольори з наступного блоку."
+      - name: colors
+        label: "Власні кольори (HEX)"
+        type: object
+        fields:
+          - { name: background, label: "Основний темний фон", type: string, pattern: '^#[0-9A-Fa-f]{6}$', description: "Наприклад #101722" }
+          - { name: surface, label: "Фон карток та акцентних блоків", type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: text, label: "Основний світлий текст", type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: accent, label: "Акцентний колір", type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: light_background, label: "Фон світлих секцій", type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: light_text, label: "Текст на світлих секціях", type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: muted, label: "Другорядний текст", type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+      - name: typography
+        label: "Шрифти та типографіка"
+        type: object
+        fields:
+          - name: body_font
+            label: "Основний шрифт сайту"
+            type: select
+            options:
+              values:
+                - { value: "DM Sans", label: "DM Sans — сучасний, універсальний" }
+                - { value: "Inter", label: "Inter — нейтральний, цифровий" }
+                - { value: "Manrope", label: "Manrope — геометричний, сучасний" }
+                - { value: "Montserrat", label: "Montserrat — виразний, геометричний" }
+                - { value: "Poppins", label: "Poppins — округлий, молодіжний" }
+                - { value: "Roboto", label: "Roboto — класичний інтерфейсний" }
+                - { value: "Open Sans", label: "Open Sans — читабельний" }
+                - { value: "Lato", label: "Lato — м'який, універсальний" }
+                - { value: "Nunito Sans", label: "Nunito Sans — дружній, м'який" }
+                - { value: "Plus Jakarta Sans", label: "Plus Jakarta Sans — преміальний digital" }
+                - { value: "Source Sans 3", label: "Source Sans 3 — стриманий" }
+                - { value: "Outfit", label: "Outfit — сучасний display sans" }
+          - name: display_font
+            label: "Шрифт заголовків"
+            type: select
+            options:
+              values:
+                - { value: "Playfair Display", label: "Playfair Display — редакційний" }
+                - { value: "Cormorant Garamond", label: "Cormorant Garamond — елегантний" }
+                - { value: "Lora", label: "Lora — літературний" }
+                - { value: "Merriweather", label: "Merriweather — виразний serif" }
+                - { value: "DM Serif Display", label: "DM Serif Display — контрастний" }
+                - { value: "Libre Baskerville", label: "Libre Baskerville — класичний" }
+                - { value: "Space Grotesk", label: "Space Grotesk — технологічний" }
+                - { value: "Outfit", label: "Outfit — мінімалістичний" }
+                - { value: "Oswald", label: "Oswald — вузький, плакатний" }
+                - { value: "Raleway", label: "Raleway — витончений sans" }
+          - name: base_size
+            label: "Розмір основного тексту"
+            type: select
+            options:
+              values:
+                - { value: "14px", label: "Компактний — 14 px" }
+                - { value: "15px", label: "Малий — 15 px" }
+                - { value: "16px", label: "Стандартний — 16 px" }
+                - { value: "17px", label: "Комфортний — 17 px" }
+                - { value: "18px", label: "Великий — 18 px" }
+                - { value: "20px", label: "Дуже великий — 20 px" }
+          - name: heading_scale
+            label: "Масштаб заголовків"
+            type: select
+            options:
+              values:
+                - { value: compact, label: "Компактний" }
+                - { value: balanced, label: "Збалансований (рекомендовано)" }
+                - { value: editorial, label: "Редакційний — виразний" }
+                - { value: large, label: "Великий — максимальний акцент" }
+          - name: text_width
+            label: "Ширина текстових блоків"
+            type: select
+            options:
+              values:
+                - { value: narrow, label: "Вузька — зручна для читання" }
+                - { value: standard, label: "Стандартна" }
+                - { value: wide, label: "Широка" }
+      - name: sections
+        label: "Видимість основних блоків"
+        type: object
+        fields:
+          - { name: hero, label: "Головний екран", type: boolean }
+          - { name: story, label: "Знайомство", type: boolean }
+          - { name: context, label: "Контекст", type: boolean }
+          - { name: music, label: "Музика", type: boolean }
+          - { name: release_story, label: "Історія релізу", type: boolean }
+          - { name: journey, label: "Мій шлях", type: boolean }
+          - { name: gallery, label: "Візуальна галерея", type: boolean }
+          - { name: press, label: "Публікації в медіа", type: boolean }
+          - { name: next, label: "Що буде далі", type: boolean }
+          - { name: connect, label: "Контакти та соцмережі", type: boolean }
+          - { name: header, label: "Верхня навігація", type: boolean }
+          - { name: footer, label: "Нижній колонтитул", type: boolean }
+      - name: motion
+        label: "Анімації та поведінка"
+        type: object
+        fields:
+          - name: enabled
+            label: "Увімкнути анімації"
+            type: boolean
+          - name: style
+            label: "Стиль появи секцій"
+            type: select
+            options:
+              values:
+                - { value: fade, label: "Плавне проявлення" }
+                - { value: rise, label: "Плавна поява знизу" }
+                - { value: none, label: "Без анімації появи" }
+          - name: speed
+            label: "Швидкість анімацій"
+            type: select
+            options:
+              values:
+                - { value: slow, label: "Повільна — кінематографічна" }
+                - { value: normal, label: "Стандартна" }
+                - { value: fast, label: "Швидка" }
+          - { name: hover_effects, label: "Ефекти при наведенні", type: boolean }
+          - { name: respect_reduced_motion, label: "Поважати системне налаштування зменшення руху", type: boolean }
+      - name: section_order
+        label: "Порядок секцій — можна додавати, прибирати й переміщати"
+        type: select
+        list: true
+        options:
+          values:
+            - { value: hero, label: "Головний екран" }
+            - { value: story, label: "Знайомство" }
+            - { value: context, label: "Контекст" }
+            - { value: music, label: "Музика" }
+            - { value: release_story, label: "Історія релізу" }
+            - { value: journey, label: "Мій шлях" }
+            - { value: gallery, label: "Візуальна галерея" }
+            - { value: press, label: "Публікації в медіа" }
+            - { value: next, label: "Що буде далі" }
+            - { value: connect, label: "Контакти" }
+            - { value: concerts, label: "Концерти" }
+            - { value: tours_ukraine, label: "Тур Україною" }
+            - { value: tours_europe, label: "Тур Європою" }
+            - { value: advertising, label: "Реклама та партнерство" }
+            - { value: collaborations, label: "Колаборації" }
+
+  - name: future
+    label: "Майбутні можливості BLONSKYI (поки приховано)"
+    type: file
+    path: content/future.yml
+    format: yaml
+    fields:
+      - name: features
+        label: "Увімкнення майбутніх модулів"
+        type: object
+        fields:
+          - { name: concerts, label: "Концерти та квитки", type: boolean }
+          - { name: tours_ukraine, label: "Тури Україною", type: boolean }
+          - { name: tours_europe, label: "Тури Європою", type: boolean }
+          - { name: advertising, label: "Реклама та брендові партнерства", type: boolean }
+          - { name: collaborations, label: "Колаборації", type: boolean }
+      - name: concerts
+        label: "Концерти та квитки"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок", type: string }
+          - { name: intro, label: "Опис", type: text }
+          - name: items
+            label: "Список концертів"
+            type: object
+            list: { max: 100, collapsible: { collapsed: true, summary: "{fields.date} · {fields.city} · {fields.title}" } }
+            fields:
+              - { name: title, label: "Назва події", type: string, required: true }
+              - { name: date, label: "Дата та час", type: date }
+              - { name: city, label: "Місто", type: string, required: true }
+              - { name: venue, label: "Майданчик", type: string }
+              - { name: description, label: "Опис", type: text }
+              - { name: ticket_url, label: "Посилання на квитки", type: string }
+              - name: status
+                label: "Статус події"
+                type: select
+                options:
+                  values:
+                    - { value: draft, label: "Чернетка" }
+                    - { value: announced, label: "Анонсовано" }
+                    - { value: sold_out, label: "Квитки розпродані" }
+                    - { value: cancelled, label: "Скасовано" }
+              - { name: visible, label: "Показувати аудиторії", type: boolean }
+      - name: tours_ukraine
+        label: "Тур Україною"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок", type: string }
+          - { name: intro, label: "Опис", type: text }
+          - name: items
+            label: "Маршрути туру Україною"
+            type: object
+            list: { max: 50, collapsible: { collapsed: true, summary: "{fields.title} · {fields.year}" } }
+            fields:
+              - { name: title, label: "Назва туру", type: string, required: true }
+              - { name: year, label: "Рік", type: number }
+              - { name: description, label: "Опис туру", type: text }
+              - { name: cities, label: "Міста (у потрібному порядку)", type: string, list: true }
+              - { name: status, label: "Статус", type: select, options: { values: [{ value: planning, label: "Планується" }, { value: announced, label: "Анонсовано" }, { value: completed, label: "Завершено" }] } }
+              - { name: visible, label: "Показувати аудиторії", type: boolean }
+              - name: dates
+                label: "Дати та квитки по містах"
+                type: object
+                list: { max: 100, collapsible: { collapsed: true, summary: "{fields.date} · {fields.city}" } }
+                fields:
+                  - { name: date, label: "Дата", type: date }
+                  - { name: city, label: "Місто", type: string }
+                  - { name: venue, label: "Майданчик", type: string }
+                  - { name: ticket_url, label: "Квитки", type: string }
+      - name: tours_europe
+        label: "Тур Європою"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок", type: string }
+          - { name: intro, label: "Опис", type: text }
+          - name: items
+            label: "Маршрути туру Європою"
+            type: object
+            list: { max: 50, collapsible: { collapsed: true, summary: "{fields.title} · {fields.year}" } }
+            fields:
+              - { name: title, label: "Назва туру", type: string, required: true }
+              - { name: year, label: "Рік", type: number }
+              - { name: description, label: "Опис туру", type: text }
+              - { name: countries, label: "Країни (у потрібному порядку)", type: string, list: true }
+              - { name: cities, label: "Міста (у потрібному порядку)", type: string, list: true }
+              - { name: status, label: "Статус", type: select, options: { values: [{ value: planning, label: "Планується" }, { value: announced, label: "Анонсовано" }, { value: completed, label: "Завершено" }] } }
+              - { name: visible, label: "Показувати аудиторії", type: boolean }
+              - name: dates
+                label: "Дати та квитки по містах"
+                type: object
+                list: { max: 100, collapsible: { collapsed: true, summary: "{fields.date} · {fields.city}" } }
+                fields:
+                  - { name: date, label: "Дата", type: date }
+                  - { name: country, label: "Країна", type: string }
+                  - { name: city, label: "Місто", type: string }
+                  - { name: venue, label: "Майданчик", type: string }
+                  - { name: ticket_url, label: "Квитки", type: string }
+      - name: advertising
+        label: "Реклама та партнерства"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок", type: string }
+          - { name: intro, label: "Опис", type: text }
+          - { name: contact_email, label: "Контактний email", type: string }
+          - { name: media_kit_url, label: "Посилання на медіакіт", type: string }
+          - name: offers
+            label: "Рекламні формати"
+            type: object
+            list: { max: 30, collapsible: { collapsed: true, summary: "{fields.title}" } }
+            fields:
+              - { name: title, label: "Назва формату", type: string }
+              - { name: format, label: "Формат розміщення", type: string }
+              - { name: description, label: "Опис та умови", type: text }
+              - { name: status, label: "Статус", type: select, options: { values: [{ value: draft, label: "Готується" }, { value: available, label: "Доступно" }, { value: paused, label: "Тимчасово недоступно" }] } }
+              - { name: visible, label: "Показувати аудиторії", type: boolean }
+      - name: collaborations
+        label: "Колаборації"
+        type: object
+        fields:
+          - { name: heading, label: "Заголовок", type: string }
+          - { name: intro, label: "Опис", type: text }
+          - { name: contact_email, label: "Контактний email", type: string }
+          - name: projects
+            label: "Можливі та реалізовані колаборації"
+            type: object
+            list: { max: 50, collapsible: { collapsed: true, summary: "{fields.title}" } }
+            fields:
+              - { name: title, label: "Назва проєкту", type: string }
+              - { name: type, label: "Тип", type: select, options: { values: [{ value: artist, label: "Артист / музикант" }, { value: brand, label: "Бренд" }, { value: media, label: "Медіа" }, { value: charity, label: "Благодійність" }, { value: other, label: "Інше" }] } }
+              - { name: description, label: "Опис", type: text }
+              - { name: url, label: "Посилання", type: string }
+              - { name: status, label: "Статус", type: select, options: { values: [{ value: idea, label: "Ідея" }, { value: negotiation, label: "Переговори" }, { value: active, label: "Активний" }, { value: completed, label: "Завершено" }] } }
+              - { name: visible, label: "Показувати аудиторії", type: boolean }
+
+settings:
+  content:
+    merge: true

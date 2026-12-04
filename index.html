@@ -5,6 +5,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101722">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BLONSKYI — історія триває">
+  <meta property="og:description" content="BLONSKYI — український незалежний артист. Музика, історія, творчість і шлях, який продовжується.">
+  <meta property="og:url" content="https://blonskyiofficial.github.io/blonskyi-website/">
+  <meta property="og:image" content="https://blonskyiofficial.github.io/blonskyi-website/assets/uploads/BLONSKYI_Website_Hero_2560x1440.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BLONSKYI — історія триває">
+  <meta name="twitter:description" content="BLONSKYI — український незалежний артист. Музика, історія, творчість і шлях, який продовжується.">
+  <meta name="twitter:image" content="https://blonskyiofficial.github.io/blonskyi-website/assets/uploads/BLONSKYI_Website_Hero_2560x1440.jpg">
+  <link rel="canonical" href="https://blonskyiofficial.github.io/blonskyi-website/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta name="description" content="BLONSKYI — український незалежний артист. Музика, історія, творчість і шлях, який продовжується.">
   <title>BLONSKYI — історія триває</title>
 
@@ -12,24 +23,44 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json" id="artist-structured-data">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "BLONSKYI",
+    "url": "https://blonskyiofficial.github.io/blonskyi-website/",
+    "jobTitle": "Ukrainian independent music artist",
+    "sameAs": [
+      "https://www.youtube.com/@BLONSKYI",
+      "https://www.instagram.com/blonskyiii/",
+      "https://www.tiktok.com/@blonskyii"
+    ]
+  }
+  </script>
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
 <header class="site-header">
   <a class="wordmark" href="#home">BLONSKYI<span>.</span></a>
-  <button class="menu-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <nav class="main-nav">
-    <a href="#story">Історія</a>
-    <a href="#music">Музика</a>
-    <a href="#journey">Шлях</a>
-    <a href="#press">У медіа</a>
-    <a href="#visuals">Візуальне</a>
-    <a class="nav-cta" href="#connect">Залишайся поруч ↗</a>
+  <button class="menu-toggle" aria-label="Меню" aria-controls="main-navigation" aria-expanded="false">☰</button>
+  <nav class="main-nav" id="main-navigation" aria-label="Головна навігація">
+    <a href="#story" data-section-link="story">Історія</a>
+    <a href="#music" data-section-link="music">Музика</a>
+    <a href="#journey" data-section-link="journey">Шлях</a>
+    <a href="#press" data-section-link="press">У медіа</a>
+    <a href="#visuals" data-section-link="gallery">Візуальне</a>
+    <a href="#concerts" data-future-link="concerts" hidden>Концерти</a>
+    <a href="#tours_ukraine" data-future-link="tours_ukraine" hidden>Тур Україною</a>
+    <a href="#tours_europe" data-future-link="tours_europe" hidden>Тур Європою</a>
+    <a href="#advertising" data-future-link="advertising" hidden>Партнерство</a>
+    <a href="#collaborations" data-future-link="collaborations" hidden>Колаборації</a>
+    <a class="nav-cta" href="#connect" data-section-link="connect">Залишайся поруч ↗</a>
   </nav>
 </header>
 
-<main>
-  <section class="hero" id="home">
+<main id="main-content">
+  <section class="hero" id="home" data-section="hero">
     <div class="hero-copy">
       <p class="eyebrow" data-cms="hero.eyebrow">УКРАЇНСЬКИЙ НЕЗАЛЕЖНИЙ АРТИСТ</p>
       <h1><span data-cms="hero.title">ІСТОРІЯ</span><br><span data-cms="hero.title_line2">ТРИВАЄ</span></h1>
@@ -53,8 +84,8 @@
     </div>
   </section>
 
-  <section class="section-light" id="story">
-    <div class="section-label"><span>01 / ЗНАЙОМСТВО</span><span>БІЛЬШЕ, НІЖ ІМ’Я</span></div>
+  <section class="section-light" id="story" data-section="story">
+    <div class="section-label"><span data-section-number="story">01 / ЗНАЙОМСТВО</span><span>БІЛЬШЕ, НІЖ ІМ’Я</span></div>
     <div class="intro-grid">
       <h2 data-cms-html="story.heading">За музикою<br>стоїть <em>людина.</em></h2>
       <div class="prose">
@@ -65,21 +96,21 @@
     </div>
   </section>
 
-  <section class="story-panel">
+  <section class="story-panel" data-section="context">
     <div class="story-image">
       <img data-cms-image="images.story" alt="BLONSKYI — творчий шлях" style="width:100%;height:100%;object-fit:cover;">
       <div class="image-placeholder"><span>ФОТО / КАДР ІЗ ЖИТТЯ</span><small>Візуальний матеріал</small></div>
     </div>
     <div class="story-content">
-      <p class="eyebrow">02 / КОНТЕКСТ</p>
+      <p class="eyebrow" data-section-number="context">02 / КОНТЕКСТ</p>
       <h2 data-cms-html="context.heading"></h2>
       <p data-cms="context.paragraph1"></p>
       <p data-cms="context.paragraph2"></p>
     </div>
   </section>
 
-  <section class="section-light" id="music">
-    <div class="section-label"><span>03 / МУЗИКА</span><span>ВИБРАНЕ</span></div>
+  <section class="section-light" id="music" data-section="music">
+    <div class="section-label"><span data-section-number="music">03 / МУЗИКА</span><span>ВИБРАНЕ</span></div>
     <div class="music-heading">
       <h2 data-cms-html="music.heading"></h2>
       <p data-cms="music.intro"></p>
@@ -107,8 +138,8 @@
     </article>
   </section>
 
-  <section class="after-midnight" id="after-midnight">
-    <div class="section-label"><span>04 / ЗА ЛАШТУНКАМИ</span><span>ІСТОРІЯ РЕЛІЗУ</span></div>
+  <section class="after-midnight" id="after-midnight" data-section="release_story">
+    <div class="section-label"><span data-section-number="release_story">04 / ЗА ЛАШТУНКАМИ</span><span>ІСТОРІЯ РЕЛІЗУ</span></div>
     <div class="am-grid">
       <div>
         <p class="eyebrow">THE STORY BEHIND THE SONG</p>
@@ -128,8 +159,8 @@
     </div>
   </section>
 
-  <section class="section-light" id="journey">
-    <div class="section-label"><span>05 / ТЕПЕР</span><span>ЖИТТЯ НЕ СТАВИТЬСЯ НА ПАУЗУ</span></div>
+  <section class="section-light" id="journey" data-section="journey">
+    <div class="section-label"><span data-section-number="journey">05 / ТЕПЕР</span><span>ЖИТТЯ НЕ СТАВИТЬСЯ НА ПАУЗУ</span></div>
     <div class="present-grid">
       <div class="present-image">
         <img data-cms-image="images.journey" alt="Візуальний момент із життя BLONSKYI" style="width:100%;height:100%;object-fit:cover;">
@@ -143,8 +174,8 @@
     </div>
   </section>
 
-  <section class="visual-world" id="visuals">
-    <div class="section-label"><span>06 / ВІЗУАЛЬНИЙ СВІТ</span><span>КАДРИ, МОМЕНТИ, ФРАГМЕНТИ</span></div>
+  <section class="visual-world" id="visuals" data-section="gallery">
+    <div class="section-label"><span data-section-number="gallery">06 / ВІЗУАЛЬНИЙ СВІТ</span><span>КАДРИ, МОМЕНТИ, ФРАГМЕНТИ</span></div>
     <h2 data-cms-html="gallery.heading"></h2>
     <div class="gallery">
       <div class="gallery-item tall">
@@ -166,8 +197,8 @@
     </div>
   </section>
 
-  <section class="section-light" id="press">
-    <div class="section-label"><span>07 / У МЕДІА</span><span>IN THE PRESS</span></div>
+  <section class="section-light" id="press" data-section="press">
+    <div class="section-label"><span data-section-number="press">07 / У МЕДІА</span><span>IN THE PRESS</span></div>
     <h2 data-cms-html="press.heading"></h2>
     <div class="press-list">
       <a data-cms-href="press.article1_url" href="#" target="_blank" rel="noopener">
@@ -181,15 +212,15 @@
     </div>
   </section>
 
-  <section class="next-chapter">
-    <p class="eyebrow">08 / ДАЛІ</p>
+  <section class="next-chapter" data-section="next">
+    <p class="eyebrow" data-section-number="next">08 / ДАЛІ</p>
     <h2 data-cms-html="next.heading"></h2>
     <p data-cms="next.text"></p>
   </section>
 
-  <section class="connect" id="connect">
+  <section class="connect" id="connect" data-section="connect">
     <div class="connect-top">
-      <p class="eyebrow">09 / ЗАЛИШАЙСЯ ПОРУЧ</p>
+      <p class="eyebrow" data-section-number="connect">09 / ЗАЛИШАЙСЯ ПОРУЧ</p>
       <h2 data-cms-html="connect.heading"></h2>
       <p data-cms="connect.text"></p>
     </div>

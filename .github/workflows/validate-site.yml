@@ -1,0 +1,32 @@
+name: Validate website source
+
+on:
+  push:
+    branches:
+      - main
+      - admin-panel-controls
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: node --check assets/js/main.js
+      - name: Validate HTML structure and feature wiring
+        run: node scripts/validate-site.mjs
+      - name: Validate YAML syntax
+        run: |
+          ruby -e 'require "yaml"; ARGV.each { |file| YAML.parse_file(file); puts "Valid YAML: #{file}" }' .pages.yml content/site.yml content/design.yml content/future.yml
+      - name: Check patch whitespace
+        run: git diff --check origin/main...HEAD

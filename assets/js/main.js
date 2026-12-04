@@ -1,93 +1,473 @@
-
 (() => {
   "use strict";
 
   const repoName = "blonskyi-website";
-  const pathParts = location.pathname.split("/").filter(Boolean);
-  const basePath = pathParts[0] === repoName
-    ? `/${repoName}/`
-    : "/";
+  const pathParts = window.location.pathname.split("/").filter(Boolean);
+  const basePath = pathParts[0] === repoName ? `/${repoName}/` : "/";
 
-  const getPath = (obj, path) => {
+  const getPath = (object, path) => {
     if (!path) return undefined;
-    return path.split(".").reduce(
-      (value, key) => value?.[key],
-      obj
-    );
+    return path.split(".").reduce((value, key) => value?.[key], object);
   };
 
   const resolveAsset = (path) => {
     if (!path) return "";
-    if (/^(https?:|data:|mailto:|tel:|#)/i.test(path)) {
-      return path;
-    }
+    if (/^(https?:|data:|mailto:|tel:|#)/i.test(path)) return path;
     return basePath + path.replace(/^\/+/, "");
+  };
+
+  const loadYaml = async (path) => {
+    const response = await fetch(resolveAsset(path), { cache: "no-store" });
+    if (!response.ok) throw new Error(`Не вдалося завантажити ${path}: ${response.status}`);
+    if (typeof window.jsyaml === "undefined") throw new Error("YAML-бібліотеку не завантажено");
+    return window.jsyaml.load(await response.text()) || {};
+  };
+
+  const setMeta = (selector, attribute, value) => {
+    if (value) document.querySelector(selector)?.setAttribute(attribute, value);
+  };
+
+  const setText = (selector, value) => {
+    if (typeof value === "string" && value.trim()) {
+      const element = document.querySelector(selector);
+      if (element) element.textContent = value;
+    }
   };
 
   async function loadSiteContent() {
     try {
-      const response = await fetch(
-        resolveAsset("content/site.yml"),
-        { cache: "no-store" }
-      );
+      const data = await loadYaml("content/site.yml");
 
-      if (!response.ok) {
-        throw new Error("Failed to load content/site.yml: " + response.status);
-      }
-
-      if (typeof jsyaml === "undefined") {
-        throw new Error("YAML library is not available");
-      }
-
-      const data = jsyaml.load(await response.text()) || {};
-
-      document.querySelectorAll("[data-cms]").forEach((el) => {
-        const value = getPath(data, el.dataset.cms);
-        if (value != null) el.textContent = value;
+      document.querySelectorAll("[data-cms]").forEach((element) => {
+        const value = getPath(data, element.dataset.cms);
+        if (value != null) element.textContent = value;
       });
 
-      document.querySelectorAll("[data-cms-html]").forEach((el) => {
-        const value = getPath(data, el.dataset.cmsHtml);
-        if (value != null) el.innerHTML = value;
+      document.querySelectorAll("[data-cms-html]").forEach((element) => {
+        const value = getPath(data, element.dataset.cmsHtml);
+        if (value != null) element.innerHTML = value;
       });
 
-      document.querySelectorAll("[data-cms-href]").forEach((el) => {
-        const value = getPath(data, el.dataset.cmsHref);
-        if (value) el.href = resolveAsset(value);
+      document.querySelectorAll("[data-cms-href]").forEach((element) => {
+        const value = getPath(data, element.dataset.cmsHref);
+        if (value) element.href = resolveAsset(value);
       });
 
-      document.querySelectorAll("[data-cms-image]").forEach((el) => {
-        const value = getPath(data, el.dataset.cmsImage);
+      document.querySelectorAll("[data-cms-image]").forEach((element) => {
+        const value = getPath(data, element.dataset.cmsImage);
         if (!value) return;
 
-        el.onload = () => {
-          el.style.display = "block";
-          const placeholder = el.parentElement?.querySelector(
+        element.onload = () => {
+          element.style.display = "block";
+          const placeholder = element.parentElement?.querySelector(
             ".image-placeholder, .cover-inner"
           );
           if (placeholder) placeholder.style.display = "none";
         };
 
-        el.onerror = () => {
-          console.error("Image failed to load:", el.src);
+        element.onerror = () => {
+          element.style.display = "none";
+          console.error("Не вдалося завантажити зображення:", element.src);
         };
 
-        el.src = resolveAsset(value);
+        element.src = resolveAsset(value);
       });
 
-      if (data.site?.title) {
-        document.title = data.site.title;
+      if (data.site?.title) document.title = data.site.title;
+      setMeta('meta[name="description"]', "content", data.site?.description);
+      setMeta('meta[property="og:title"]', "content", data.site?.title);
+      setMeta('meta[property="og:description"]', "content", data.site?.description);
+      setMeta('meta[name="twitter:title"]', "content", data.site?.title);
+      setMeta('meta[name="twitter:description"]', "content", data.site?.description);
+
+      const canonicalUrl = window.location.origin + basePath;
+      setMeta('meta[property="og:url"]', "content", canonicalUrl);
+      const canonicalLink = document.querySelector('link[rel="canonical"]');
+      if (canonicalLink) canonicalLink.href = canonicalUrl;
+
+      const socialPreview = data.images?.social_preview || data.images?.cover || data.images?.hero;
+      if (socialPreview) {
+        const previewUrl = resolveAsset(socialPreview);
+        setMeta('meta[property="og:image"]', "content", previewUrl);
+        setMeta('meta[name="twitter:image"]', "content", previewUrl);
+        setMeta('meta[name="twitter:card"]', "content", "summary_large_image");
+      } else {
+        setMeta('meta[name="twitter:card"]', "content", "summary");
       }
 
-      if (data.site?.description) {
-        document.querySelector('meta[name="description"]')
-          ?.setAttribute("content", data.site.description);
+      const structuredDataElement = document.getElementById("artist-structured-data");
+      if (structuredDataElement) {
+        try {
+          const structuredData = JSON.parse(structuredDataElement.textContent);
+          structuredData.name = "BLONSKYI";
+          structuredData.url = canonicalUrl;
+          structuredData.sameAs = Object.values(data.links || {}).filter(
+            (value) => typeof value === "string" &&
+              (value.startsWith("https://") || value.startsWith("http://"))
+          );
+          structuredDataElement.textContent = JSON.stringify(structuredData);
+        } catch (schemaError) {
+          console.error("BLONSKYI: не вдалося оновити структуровані дані.", schemaError);
+        }
       }
 
-      console.info("BLONSKYI CMS content loaded successfully.");
-
+      console.info("BLONSKYI: контент завантажено.");
     } catch (error) {
-      console.error("BLONSKYI CMS error:", error);
+      console.error("BLONSKYI CMS — помилка контенту:", error);
+    }
+  }
+
+  const palettes = {
+    midnight: {
+      background: "#101722", surface: "#25364f", text: "#f3f0eb",
+      accent: "#b8c5d8", light_background: "#f3f0eb",
+      light_text: "#101722", muted: "#59616c"
+    },
+    monochrome: {
+      background: "#101010", surface: "#292929", text: "#f7f7f7",
+      accent: "#c7c7c7", light_background: "#f2f2f2",
+      light_text: "#171717", muted: "#666666"
+    },
+    warm: {
+      background: "#211c19", surface: "#46382f", text: "#f4eee7",
+      accent: "#d6b99a", light_background: "#f1e8dc",
+      light_text: "#29211c", muted: "#78695c"
+    },
+    electric: {
+      background: "#0b1020", surface: "#17264b", text: "#f5f7ff",
+      accent: "#78d7ff", light_background: "#edf5fb",
+      light_text: "#10182b", muted: "#61718a"
+    },
+    forest: {
+      background: "#101b18", surface: "#243b32", text: "#edf3ed",
+      accent: "#b6d0b4", light_background: "#e9f0e7",
+      light_text: "#17231d", muted: "#637568"
+    },
+    lavender: {
+      background: "#171522", surface: "#302a45", text: "#f2eff9",
+      accent: "#c9b8f2", light_background: "#f0edf7",
+      light_text: "#211c30", muted: "#716a83"
+    }
+  };
+
+  const bodyFonts = [
+    "DM Sans", "Inter", "Manrope", "Montserrat", "Poppins", "Roboto",
+    "Open Sans", "Lato", "Nunito Sans", "Plus Jakarta Sans", "Source Sans 3", "Outfit"
+  ];
+  const displayFonts = [
+    "Playfair Display", "Cormorant Garamond", "Lora", "Merriweather",
+    "DM Serif Display", "Libre Baskerville", "Space Grotesk", "Outfit", "Oswald", "Raleway"
+  ];
+  const allowedSizes = ["14px", "15px", "16px", "17px", "18px", "20px"];
+  const headingScales = ["compact", "balanced", "editorial", "large"];
+  const sectionKeys = [
+    "hero", "story", "context", "music", "release_story", "journey",
+    "gallery", "press", "next", "connect", "concerts", "tours_ukraine",
+    "tours_europe", "advertising", "collaborations"
+  ];
+  const futureModuleKeys = [
+    "concerts", "tours_ukraine", "tours_europe", "advertising", "collaborations"
+  ];
+
+  const safeColor = (value, fallback) =>
+    typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
+
+  const applyPalette = (design, root) => {
+    const selected = palettes[design.palette] || palettes.midnight;
+    const useCustom = design.custom_colors_enabled === true || design.palette === "custom";
+    const colors = useCustom ? (design.colors || {}) : selected;
+
+    const variableNames = {
+      background: "--site-bg",
+      surface: "--site-surface",
+      text: "--site-text",
+      accent: "--site-accent",
+      light_background: "--site-light-bg",
+      light_text: "--site-light-text",
+      muted: "--site-muted"
+    };
+    Object.entries(palettes.midnight).forEach(([key, fallback]) => {
+      root.style.setProperty(
+        variableNames[key],
+        safeColor(colors[key], fallback)
+      );
+    });
+  };
+
+  const loadFontStylesheet = (bodyFont, displayFont) => {
+    const link = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
+    if (!link) return;
+    const family = (name) => encodeURIComponent(name).replace(/%20/g, "+");
+    link.href =
+      "https://fonts.googleapis.com/css2?family=" + family(bodyFont) +
+      "&family=" + family(displayFont) + "&display=swap";
+  };
+
+  const setSectionVisibility = (design) => {
+    const settings = design.sections || {};
+    sectionKeys.slice(0, 10).forEach((key) => {
+      const section = document.querySelector(`main > [data-section="${key}"]`);
+      if (section) {
+        const visible = settings[key] !== false;
+        section.hidden = !visible;
+        section.setAttribute("aria-hidden", String(!visible));
+      }
+    });
+
+    const header = document.querySelector(".site-header");
+    const footer = document.querySelector("body > footer");
+    if (header) header.hidden = settings.header === false;
+    if (footer) footer.hidden = settings.footer === false;
+  };
+
+  const applySectionOrder = (design) => {
+    const requested = Array.isArray(design.section_order)
+      ? design.section_order.filter((key, index, list) =>
+          sectionKeys.includes(key) && list.indexOf(key) === index
+        )
+      : [];
+    const order = [...requested, ...sectionKeys.filter((key) => !requested.includes(key))];
+    const main = document.querySelector("main");
+
+    if (main) {
+      order.forEach((key) => {
+        const section = main.querySelector(`:scope > [data-section="${key}"]`);
+        if (section) main.appendChild(section);
+      });
+    }
+
+    let visibleNumber = 0;
+    order.forEach((key) => {
+      if (key === "hero") return;
+      const section = document.querySelector(`main > [data-section="${key}"]`);
+      const label = document.querySelector(`[data-section-number="${key}"]`);
+      if (!section || section.hidden || !label) return;
+      visibleNumber += 1;
+      label.textContent = label.textContent.replace(/^\d{2}/, String(visibleNumber).padStart(2, "0"));
+    });
+  };
+
+  const applyMotion = (motion) => {
+    const settings = motion || {};
+    const root = document.documentElement;
+    const enabled = settings.enabled !== false;
+    const respectReduced = settings.respect_reduced_motion !== false;
+    const reduced = respectReduced && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const style = ["fade", "rise", "none"].includes(settings.style) ? settings.style : "rise";
+    const speed = ["slow", "normal", "fast"].includes(settings.speed) ? settings.speed : "normal";
+    const duration = { slow: "1000ms", normal: "700ms", fast: "420ms" }[speed];
+
+    root.style.setProperty("--site-motion-duration", duration);
+    root.dataset.motionStyle = style;
+    root.dataset.hoverEffects = settings.hover_effects === false ? "off" : "on";
+
+    if (!enabled || reduced || style === "none") {
+      root.dataset.motion = "off";
+      document.querySelectorAll(".site-reveal").forEach((element) => {
+        element.classList.remove("site-reveal");
+        element.classList.add("is-visible");
+      });
+      return;
+    }
+
+    root.dataset.motion = "on";
+    if (!("IntersectionObserver" in window)) return;
+
+    const sections = document.querySelectorAll("main > [data-section]:not([hidden])");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+    sections.forEach((section) => {
+      section.classList.add("site-reveal");
+      observer.observe(section);
+    });
+  };
+
+  const createElement = (tag, className, text) => {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (typeof text === "string") element.textContent = text;
+    return element;
+  };
+
+  const addExternalLink = (container, url, label) => {
+    if (typeof url !== "string" || !/^https?:\/\//i.test(url)) return;
+    const link = createElement("a", "future-card-link", label || "Детальніше");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    container.appendChild(link);
+  };
+
+  const createFutureSection = (key, title, intro, items, itemRenderer) => {
+    const section = createElement("section", "future-section section-light");
+    section.id = key;
+    section.dataset.section = key;
+    section.hidden = true;
+    section.setAttribute("aria-hidden", "true");
+
+    const header = createElement("div", "section-label");
+    header.appendChild(createElement("span", "", "BLONSKYI / NEXT CHAPTER"));
+    header.appendChild(createElement("span", "", "COMING SOON"));
+    section.appendChild(header);
+
+    const heading = createElement("h2", "future-section-heading", title);
+    section.appendChild(heading);
+    if (intro) section.appendChild(createElement("p", "future-section-intro", intro));
+
+    const list = createElement("div", "future-card-grid");
+    items.forEach((item) => list.appendChild(itemRenderer(item)));
+    section.appendChild(list);
+    return section;
+  };
+
+  const renderEventCard = (item) => {
+    const card = createElement("article", "future-card");
+    card.appendChild(createElement("p", "eyebrow", item.date || "Дату буде оголошено"));
+    card.appendChild(createElement("h3", "", item.title || "Концерт BLONSKYI"));
+    const place = [item.city, item.venue].filter(Boolean).join(" · ");
+    if (place) card.appendChild(createElement("p", "", place));
+    if (item.description) card.appendChild(createElement("p", "", item.description));
+    if (item.status === "sold_out") card.appendChild(createElement("span", "future-status", "Квитки розпродані"));
+    else if (item.status === "cancelled") card.appendChild(createElement("span", "future-status", "Подію скасовано"));
+    else addExternalLink(card, item.ticket_url, "Квитки ↗");
+    return card;
+  };
+
+  const renderTourCard = (item, europe) => {
+    const card = createElement("article", "future-card");
+    const meta = [item.year, europe ? (item.countries || []).join(", ") : "Україна"].filter(Boolean).join(" · ");
+    if (meta) card.appendChild(createElement("p", "eyebrow", meta));
+    card.appendChild(createElement("h3", "", item.title || "Тур BLONSKYI"));
+    if (item.description) card.appendChild(createElement("p", "", item.description));
+    const dates = Array.isArray(item.dates) ? item.dates : [];
+    if (dates.length) {
+      const dateList = createElement("ul", "future-date-list");
+      dates.forEach((date) => {
+        const line = [date.date, date.city, date.venue].filter(Boolean).join(" · ");
+        const li = createElement("li", "", line);
+        if (date.ticket_url) addExternalLink(li, date.ticket_url, "Квитки ↗");
+        dateList.appendChild(li);
+      });
+      card.appendChild(dateList);
+    } else if (Array.isArray(item.cities) && item.cities.length) {
+      card.appendChild(createElement("p", "", item.cities.join(" · ")));
+    }
+    return card;
+  };
+
+  const renderSimpleCard = (item, kind) => {
+    const card = createElement("article", "future-card");
+    card.appendChild(createElement("h3", "", item.title || (kind === "advertising" ? "Партнерський формат" : "Спільний проєкт")));
+    if (item.format) card.appendChild(createElement("p", "eyebrow", item.format));
+    if (item.description) card.appendChild(createElement("p", "", item.description));
+    addExternalLink(card, item.url, "Переглянути ↗");
+    return card;
+  };
+
+  const addFutureModule = (main, key, config, titleFallback, renderer, visibleItems) => {
+    const items = Array.isArray(visibleItems) ? visibleItems : [];
+    if (config.features?.[key] !== true || !items.length) return;
+    const sectionData = config[key] || {};
+    const section = createFutureSection(
+      key,
+      sectionData.heading || titleFallback,
+      sectionData.intro || "",
+      items,
+      (item) => renderer(item)
+    );
+
+    const contactEmail = sectionData.contact_email;
+    if (typeof contactEmail === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+      const contact = createElement("a", "future-contact-link", "Запити та співпраця ↗");
+      contact.href = `mailto:${contactEmail}`;
+      section.appendChild(contact);
+    }
+    if (key === "advertising" && sectionData.media_kit_url) {
+      addExternalLink(section, sectionData.media_kit_url, "Медіакіт ↗");
+    }
+
+    section.hidden = false;
+    section.setAttribute("aria-hidden", "false");
+    main.appendChild(section);
+  };
+
+  async function loadFutureModules() {
+    try {
+      const config = await loadYaml("content/future.yml");
+      const main = document.querySelector("main");
+      if (!main) return;
+
+      const published = (items, statuses) => Array.isArray(items)
+        ? items.filter((item) => item && item.visible === true && statuses.includes(item.status))
+        : [];
+
+      addFutureModule(main, "concerts", config, "Концерти та квитки", renderEventCard,
+        published(config.concerts?.items, ["announced", "sold_out", "cancelled"]));
+
+      addFutureModule(main, "tours_ukraine", config, "Тур Україною",
+        (item) => renderTourCard(item, false), published(config.tours_ukraine?.items, ["announced", "completed"]));
+
+      addFutureModule(main, "tours_europe", config, "Тур Європою",
+        (item) => renderTourCard(item, true), published(config.tours_europe?.items, ["announced", "completed"]));
+
+      addFutureModule(main, "advertising", config, "Реклама та партнерство",
+        (item) => renderSimpleCard(item, "advertising"), published(config.advertising?.offers, ["available"]));
+
+      addFutureModule(main, "collaborations", config, "Колаборації",
+        (item) => renderSimpleCard(item, "collaborations"), published(config.collaborations?.projects, ["active", "completed"]));
+
+      document.querySelectorAll("[data-future-link]").forEach((link) => {
+        const key = link.dataset.futureLink;
+        const section = document.querySelector(`main > [data-section="${key}"]`);
+        link.hidden = !section || section.hidden;
+      });
+
+      window.BLONSKYI_FUTURE_CONTACTS = {
+        advertising: config.advertising?.contact_email || "",
+        collaborations: config.collaborations?.contact_email || ""
+      };
+    } catch (error) {
+      console.error("BLONSKYI CMS — помилка майбутніх модулів:", error);
+    }
+  }
+
+  async function loadDesignSettings() {
+    try {
+      const design = await loadYaml("content/design.yml");
+      const typography = design.typography || {};
+      const root = document.documentElement;
+
+      applyPalette(design, root);
+
+      const bodyFont = bodyFonts.includes(typography.body_font) ? typography.body_font : "DM Sans";
+      const displayFont = displayFonts.includes(typography.display_font) ? typography.display_font : "Playfair Display";
+      const baseSize = allowedSizes.includes(typography.base_size) ? typography.base_size : "16px";
+      const headingScale = headingScales.includes(typography.heading_scale) ? typography.heading_scale : "balanced";
+      const textWidth = ["narrow", "standard", "wide"].includes(typography.text_width)
+        ? typography.text_width : "standard";
+
+      root.style.setProperty("--site-body-font", `"${bodyFont}", sans-serif`);
+      root.style.setProperty("--site-display-font", `"${displayFont}", serif`);
+      root.style.setProperty("--site-base-size", baseSize);
+      root.dataset.headingScale = headingScale;
+      root.dataset.textWidth = textWidth;
+      loadFontStylesheet(bodyFont, displayFont);
+
+      const sections = design.sections || {};
+      setSectionVisibility(design);
+      await loadFutureModules();
+      applySectionOrder(design);
+      applyMotion(design.motion || { enabled: sections.motion_enabled !== false });
+      console.info("BLONSKYI: налаштування конструктора застосовано.");
+    } catch (error) {
+      console.error("BLONSKYI CMS — помилка налаштувань конструктора:", error);
     }
   }
 
@@ -111,10 +491,8 @@
   }
 
   const year = document.getElementById("year");
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
+  if (year) year.textContent = new Date().getFullYear();
 
   loadSiteContent();
+  loadDesignSettings();
 })();
-
