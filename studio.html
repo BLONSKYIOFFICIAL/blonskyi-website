@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171522">
+  <title>BLONSKYI — Color Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/studio.css">
+  <script src="assets/js/studio.js" defer></script>
+</head>
+<body>
+  <header class="studio-header">
+    <a class="brand" href="./" aria-label="BLONSKYI — на головну">BLONSKYI<span>®</span></a>
+    <span class="header-label">VISUAL COLOR STUDIO</span>
+    <a class="back-link" href="./">На сайт ↗</a>
+  </header>
+
+  <main class="studio-shell">
+    <section class="intro">
+      <p class="eyebrow">DESIGN SYSTEM / 01</p>
+      <h1>Кольори, які<br><em>говорять за тебе.</em></h1>
+      <p class="intro-copy">Обирай палітру, налаштовуй кожен відтінок повзунками та одразу дивись, як він працює в інтерфейсі BLONSKYI.</p>
+    </section>
+
+    <section class="studio-grid" aria-label="Редактор кольорів">
+      <div class="editor-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">01 / PALETTE</p>
+            <h2>Готові палітри</h2>
+          </div>
+          <span class="step-number">01</span>
+        </div>
+        <div class="preset-grid" id="preset-grid">
+          <button class="preset-card" type="button" data-palette="midnight"><span class="swatches"><i></i><i></i><i></i></span><b>Midnight</b><small>Темно-синя</small></button>
+          <button class="preset-card" type="button" data-palette="monochrome"><span class="swatches"><i></i><i></i><i></i></span><b>Monochrome</b><small>Чорно-біла</small></button>
+          <button class="preset-card" type="button" data-palette="warm"><span class="swatches"><i></i><i></i><i></i></span><b>Warm</b><small>Тепла нейтральна</small></button>
+          <button class="preset-card" type="button" data-palette="electric"><span class="swatches"><i></i><i></i><i></i></span><b>Electric</b><small>Холодний контраст</small></button>
+          <button class="preset-card" type="button" data-palette="forest"><span class="swatches"><i></i><i></i><i></i></span><b>Forest</b><small>Глибока зелена</small></button>
+          <button class="preset-card active" type="button" data-palette="lavender"><span class="swatches"><i></i><i></i><i></i></span><b>Lavender</b><small>Графіт і лаванда</small></button>
+        </div>
+
+        <div class="divider"></div>
+        <div class="panel-heading color-heading">
+          <div>
+            <p class="eyebrow">02 / COLOR MIXER</p>
+            <h2>Твоя палітра</h2>
+          </div>
+          <span class="step-number">02</span>
+        </div>
+        <p class="helper">Обери колір зі списку, зміни його через палітру або налаштуй точніше повзунками HSL.</p>
+
+        <div class="color-layout">
+          <div class="color-list" id="color-list" aria-label="Кольори теми">
+            <button type="button" class="color-row selected" data-color="background"><span class="color-dot"></span><span><b>Основний фон</b><small>Background</small></span><code></code></button>
+            <button type="button" class="color-row" data-color="surface"><span class="color-dot"></span><span><b>Фон блоків</b><small>Surface</small></span><code></code></button>
+            <button type="button" class="color-row" data-color="text"><span class="color-dot"></span><span><b>Основний текст</b><small>Text</small></span><code></code></button>
+            <button type="button" class="color-row" data-color="accent"><span class="color-dot"></span><span><b>Акцент</b><small>Accent</small></span><code></code></button>
+            <button type="button" class="color-row" data-color="light_background"><span class="color-dot"></span><span><b>Світлий фон</b><small>Light background</small></span><code></code></button>
+            <button type="button" class="color-row" data-color="light_text"><span class="color-dot"></span><span><b>Текст на світлому</b><small>Light text</small></span><code></code></button>
+            <button type="button" class="color-row" data-color="muted"><span class="color-dot"></span><span><b>Другорядний текст</b><small>Muted</small></span><code></code></button>
+          </div>
+
+          <div class="mixer">
+            <div class="selected-color-preview" id="selected-color-preview">
+              <input id="color-picker" type="color" value="#c9b8f2" aria-label="Вибрати колір">
+              <div><span id="selected-color-name">Акцент</span><strong id="selected-hex">#C9B8F2</strong></div>
+            </div>
+            <label class="hex-label" for="hex-input">HEX-КОД</label>
+            <div class="hex-input-wrap"><span>#</span><input id="hex-input" type="text" maxlength="7" value="#C9B8F2" spellcheck="false" autocomplete="off"></div>
+            <div class="slider-group">
+              <label for="hue-slider"><span>Відтінок</span><output id="hue-value">0°</output></label>
+              <input id="hue-slider" type="range" min="0" max="360" value="260">
+            </div>
+            <div class="slider-group">
+              <label for="saturation-slider"><span>Насиченість</span><output id="saturation-value">60%</output></label>
+              <input id="saturation-slider" type="range" min="0" max="100" value="60">
+            </div>
+            <div class="slider-group">
+              <label for="lightness-slider"><span>Яскравість</span><output id="lightness-value">84%</output></label>
+              <input id="lightness-slider" type="range" min="0" max="100" value="84">
+            </div>
+          </div>
+        </div>
+        <div class="editor-actions">
+          <button class="button button-quiet" id="reset-button" type="button">Скинути зміни</button>
+          <button class="button button-primary" id="copy-button" type="button">Скопіювати налаштування ↗</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <aside class="preview-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">03 / LIVE PREVIEW</p>
+            <h2>Попередній перегляд</h2>
+          </div>
+          <span class="live-indicator">LIVE</span>
+        </div>
+        <div class="site-preview" id="site-preview">
+          <div class="preview-nav"><span class="preview-logo">BLONSKYI<span>®</span></span><span class="preview-menu">МУЗИКА　 ІСТОРІЯ　 КОНТАКТИ</span></div>
+          <div class="preview-hero">
+            <div class="preview-copy"><p class="preview-eyebrow">УКРАЇНСЬКИЙ НЕЗАЛЕЖНИЙ АРТИСТ</p><h3>BLONSKYI</h3><p class="preview-subtitle">Музика. Історія.<br>Шлях, який триває.</p><span class="preview-cta">СЛУХАТИ МУЗИКУ ↗</span></div>
+            <div class="preview-art"><span>AFTER<br>MIDNIGHT</span><small>VISUAL IDENTITY / 2026</small></div>
+          </div>
+          <div class="preview-light">
+            <p class="preview-eyebrow">01 / THE STORY</p><h4>Це більше,<br><em>ніж просто музика.</em></h4><p>Особисті історії, моменти й рішення, що стають частиною звучання.</p>
+          </div>
+          <div class="preview-surface"><p class="preview-eyebrow">02 / THE NEXT CHAPTER</p><h4>Історія триває.</h4><span>Нові релізи. Нові зустрічі. Нові сенси.</span></div>
+        </div>
+        <div class="preview-legend"><span><i class="legend-dark"></i>Темна тема</span><span><i class="legend-light"></i>Світлий блок</span><span><i class="legend-accent"></i>Акцент</span></div>
+      </aside>
+    </section>
+
+    <section class="export-note">
+      <div><p class="eyebrow">04 / APPLY</p><h2>Коли знайдеш свій варіант</h2><p>Скопіюй готовий YAML-фрагмент і перенеси кольори в Pages CMS → «Конструктор оформлення сайту» → «Власні кольори». Для власної палітри увімкни перемикач «Використовувати власні кольори».</p></div>
+      <div class="export-code"><span>ВАЖЛИВО</span><p>Цей редактор створює й перевіряє палітру в реальному часі. Збереження в GitHub поки виконується через Pages CMS — редактор не просить і не зберігає токени доступу.</p></div>
+    </section>
+  </main>
+  <footer class="studio-footer"><span>BLONSKYI® — VISUAL COLOR STUDIO</span><span>DESIGNED TO KEEP THE STORY MOVING</span></footer>
+</body>
+</html>
