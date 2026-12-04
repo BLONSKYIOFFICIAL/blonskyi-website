@@ -50,7 +50,7 @@
 
       document.querySelectorAll("[data-cms-href]").forEach((element) => {
         const value = getPath(data, element.dataset.cmsHref);
-        const valid = typeof value === "string" && /^(https?:\\/\\/|mailto:|tel:|#)/i.test(value.trim());
+        const valid = typeof value === "string" && /^(https?:\/\/|mailto:|tel:|#)/i.test(value.trim());
         if (valid) {
           element.href = resolveAsset(value.trim());
           element.hidden = false;
