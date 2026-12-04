@@ -140,13 +140,13 @@ content:
         description: "Обери готову узгоджену палітру. Для власних кольорів увімкни режим нижче."
         options:
           values:
-            - { value: midnight, label: "Midnight — темно-синя (поточна)" }
-            - { value: monochrome, label: "Monochrome — чорно-біла" }
-            - { value: warm, label: "Warm — тепла нейтральна" }
-            - { value: electric, label: "Electric — холодний контраст" }
-            - { value: forest, label: "Forest — глибока зелена" }
-            - { value: lavender, label: "Lavender — графіт і лаванда" }
-            - { value: custom, label: "Custom — власні кольори нижче" }
+            - { value: midnight, label: "🌑 Midnight — темно-синя (поточна)" }
+            - { value: monochrome, label: "⚫ Monochrome — чорно-біла" }
+            - { value: warm, label: "🟤 Warm — тепла нейтральна" }
+            - { value: electric, label: "🔹 Electric — холодний контраст" }
+            - { value: forest, label: "🌿 Forest — глибока зелена" }
+            - { value: lavender, label: "🪻 Lavender — графіт і лаванда" }
+            - { value: custom, label: "🎨 Custom — власні кольори нижче" }
       - name: custom_colors_enabled
         label: "Використовувати власні кольори замість палітри"
         type: boolean
