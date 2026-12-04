@@ -137,7 +137,7 @@ content:
       - name: palette
         label: "Готова кольорова палітра"
         type: select
-        description: "Обери готову узгоджену палітру. Для власних кольорів увімкни режим нижче."
+        description: "Візуальний редактор із палітрами та HSL-повзунками: https://blonskyiofficial.github.io/blonskyi-website/studio.html . Після налаштування скопіюй HEX-коди сюди та увімкни власні кольори нижче."
         options:
           values:
             - { value: midnight, label: "🌑 Midnight — темно-синя (поточна)" }
