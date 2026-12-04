@@ -3,7 +3,7 @@
 
   const repoName = "blonskyi-website";
   const pathParts = window.location.pathname.split("/").filter(Boolean);
-  const basePath = pathParts[0] === repoName ? `/${repoName}/` : "/";
+  const basePath = pathParts[0] === repoName ? \`/\${repoName}/\` : "/";
 
   const getPath = (object, path) => {
     if (!path) return undefined;
@@ -18,13 +18,20 @@
 
   const loadYaml = async (path) => {
     const response = await fetch(resolveAsset(path), { cache: "no-store" });
-    if (!response.ok) throw new Error(`Не вдалося завантажити ${path}: ${response.status}`);
+    if (!response.ok) throw new Error(\`Не вдалося завантажити \${path}: \${response.status}\`);
     if (typeof window.jsyaml === "undefined") throw new Error("YAML-бібліотеку не завантажено");
     return window.jsyaml.load(await response.text()) || {};
   };
 
   const setMeta = (selector, attribute, value) => {
     if (value) document.querySelector(selector)?.setAttribute(attribute, value);
+  };
+
+  const setText = (selector, value) => {
+    if (typeof value === "string" && value.trim()) {
+      const element = document.querySelector(selector);
+      if (element) element.textContent = value;
+    }
   };
 
   async function loadSiteContent() {
@@ -95,7 +102,8 @@
           structuredData.name = "BLONSKYI";
           structuredData.url = canonicalUrl;
           structuredData.sameAs = Object.values(data.links || {}).filter(
-            (value) => typeof value === "string" && (value.startsWith("https://") || value.startsWith("http://"))
+            (value) => typeof value === "string" &&
+              (value.startsWith("https://") || value.startsWith("http://"))
           );
           structuredDataElement.textContent = JSON.stringify(structuredData);
         } catch (schemaError) {
@@ -109,91 +117,151 @@
     }
   }
 
-  const allowedBodyFonts = [
-    "DM Sans", "Inter", "Manrope", "Montserrat", "Roboto", "Lato"
+  const palettes = {
+    midnight: {
+      background: "#101722", surface: "#25364f", text: "#f3f0eb",
+      accent: "#b8c5d8", light_background: "#f3f0eb",
+      light_text: "#101722", muted: "#59616c"
+    },
+    monochrome: {
+      background: "#101010", surface: "#292929", text: "#f7f7f7",
+      accent: "#c7c7c7", light_background: "#f2f2f2",
+      light_text: "#171717", muted: "#666666"
+    },
+    warm: {
+      background: "#211c19", surface: "#46382f", text: "#f4eee7",
+      accent: "#d6b99a", light_background: "#f1e8dc",
+      light_text: "#29211c", muted: "#78695c"
+    },
+    electric: {
+      background: "#0b1020", surface: "#17264b", text: "#f5f7ff",
+      accent: "#78d7ff", light_background: "#edf5fb",
+      light_text: "#10182b", muted: "#61718a"
+    },
+    forest: {
+      background: "#101b18", surface: "#243b32", text: "#edf3ed",
+      accent: "#b6d0b4", light_background: "#e9f0e7",
+      light_text: "#17231d", muted: "#637568"
+    },
+    lavender: {
+      background: "#171522", surface: "#302a45", text: "#f2eff9",
+      accent: "#c9b8f2", light_background: "#f0edf7",
+      light_text: "#211c30", muted: "#716a83"
+    }
+  };
+
+  const bodyFonts = [
+    "DM Sans", "Inter", "Manrope", "Montserrat", "Poppins", "Roboto",
+    "Open Sans", "Lato", "Nunito Sans", "Plus Jakarta Sans", "Source Sans 3", "Outfit"
   ];
-  const allowedDisplayFonts = [
-    "Playfair Display", "Cormorant Garamond", "Lora", "Merriweather"
+  const displayFonts = [
+    "Playfair Display", "Cormorant Garamond", "Lora", "Merriweather",
+    "DM Serif Display", "Libre Baskerville", "Space Grotesk", "Outfit", "Oswald", "Raleway"
   ];
-  const allowedSizes = ["15px", "16px", "17px", "18px"];
-  const headingScales = { compact: "0.9", normal: "1", large: "1.1" };
-  const allowedSections = [
-    "hero", "story", "context", "music", "release_story",
-    "journey", "gallery", "press", "next", "connect"
+  const allowedSizes = ["14px", "15px", "16px", "17px", "18px", "20px"];
+  const headingScales = ["compact", "balanced", "editorial", "large"];
+  const sectionKeys = [
+    "hero", "story", "context", "music", "release_story", "journey",
+    "gallery", "press", "next", "connect", "concerts", "tours_ukraine",
+    "tours_europe", "advertising", "collaborations"
+  ];
+  const futureModuleKeys = [
+    "concerts", "tours_ukraine", "tours_europe", "advertising", "collaborations"
   ];
 
   const safeColor = (value, fallback) =>
     typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
+
+  const applyPalette = (design, root) => {
+    const selected = palettes[design.palette] || palettes.midnight;
+    const useCustom = design.custom_colors_enabled === true || design.palette === "custom";
+    const colors = useCustom ? (design.colors || {}) : selected;
+
+    Object.entries(palettes.midnight).forEach(([key, fallback]) => {
+      root.style.setProperty(
+        \`--site-\${key.replaceAll("_", "-")}\`,
+        safeColor(colors[key], fallback)
+      );
+    });
+  };
 
   const loadFontStylesheet = (bodyFont, displayFont) => {
     const link = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
     if (!link) return;
     const family = (name) => encodeURIComponent(name).replace(/%20/g, "+");
     link.href =
-      "https://fonts.googleapis.com/css2?family=" +
-      family(bodyFont) +
-      ":wght@400;500;600;700&family=" +
-      family(displayFont) +
-      ":wght@400;500;600;700&display=swap";
+      "https://fonts.googleapis.com/css2?family=" + family(bodyFont) +
+      "&family=" + family(displayFont) + "&display=swap";
   };
 
-  const applySections = (design) => {
-    const sectionSettings = design.sections || {};
-    const enabled = {};
-
-    allowedSections.forEach((key) => {
-      enabled[key] = sectionSettings[key] !== false;
-      const section = document.querySelector(`main > [data-section="${key}"]`);
+  const setSectionVisibility = (design) => {
+    const settings = design.sections || {};
+    sectionKeys.slice(0, 10).forEach((key) => {
+      const section = document.querySelector(\`main > [data-section="\${key}"]\`);
       if (section) {
-        section.hidden = !enabled[key];
-        section.setAttribute("aria-hidden", String(!enabled[key]));
+        const visible = settings[key] !== false;
+        section.hidden = !visible;
+        section.setAttribute("aria-hidden", String(!visible));
       }
     });
 
-    document.querySelectorAll("[data-section-link]").forEach((link) => {
-      const key = link.dataset.sectionLink;
-      if (Object.prototype.hasOwnProperty.call(enabled, key)) {
-        link.hidden = !enabled[key];
-      }
-    });
+    const header = document.querySelector(".site-header");
+    const footer = document.querySelector("body > footer");
+    if (header) header.hidden = settings.header === false;
+    if (footer) footer.hidden = settings.footer === false;
+  };
 
-    const requestedOrder = Array.isArray(design.section_order)
+  const applySectionOrder = (design) => {
+    const requested = Array.isArray(design.section_order)
       ? design.section_order.filter((key, index, list) =>
-          allowedSections.includes(key) && list.indexOf(key) === index
+          sectionKeys.includes(key) && list.indexOf(key) === index
         )
       : [];
-    const order = [
-      ...requestedOrder,
-      ...allowedSections.filter((key) => !requestedOrder.includes(key))
-    ];
+    const order = [...requested, ...sectionKeys.filter((key) => !requested.includes(key))];
     const main = document.querySelector("main");
 
     if (main) {
       order.forEach((key) => {
-        const section = main.querySelector(`:scope > [data-section="${key}"]`);
+        const section = main.querySelector(\`:scope > [data-section="\${key}"]\`);
         if (section) main.appendChild(section);
       });
     }
 
     let visibleNumber = 0;
     order.forEach((key) => {
-      if (key === "hero" || !enabled[key]) return;
+      if (key === "hero") return;
+      const section = document.querySelector(\`main > [data-section="\${key}"]\`);
+      const label = document.querySelector(\`[data-section-number="\${key}"]\`);
+      if (!section || section.hidden || !label) return;
       visibleNumber += 1;
-      const label = document.querySelector(`[data-section-number="${key}"]`);
-      if (label) {
-        label.textContent = label.textContent.replace(/^\d{2}/, String(visibleNumber).padStart(2, "0"));
-      }
+      label.textContent = label.textContent.replace(/^\d{2}/, String(visibleNumber).padStart(2, "0"));
     });
   };
 
-  const applyMotion = (enabled) => {
+  const applyMotion = (motion) => {
+    const settings = motion || {};
     const root = document.documentElement;
-    if (!enabled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      root.setAttribute("data-motion", "off");
+    const enabled = settings.enabled !== false;
+    const respectReduced = settings.respect_reduced_motion !== false;
+    const reduced = respectReduced && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const style = ["fade", "rise", "none"].includes(settings.style) ? settings.style : "rise";
+    const speed = ["slow", "normal", "fast"].includes(settings.speed) ? settings.speed : "normal";
+    const duration = { slow: "1000ms", normal: "700ms", fast: "420ms" }[speed];
+
+    root.style.setProperty("--site-motion-duration", duration);
+    root.dataset.motionStyle = style;
+    root.dataset.hoverEffects = settings.hover_effects === false ? "off" : "on";
+
+    if (!enabled || reduced || style === "none") {
+      root.dataset.motion = "off";
+      document.querySelectorAll(".site-reveal").forEach((element) => {
+        element.classList.remove("site-reveal");
+        element.classList.add("is-visible");
+      });
       return;
     }
 
-    root.removeAttribute("data-motion");
+    root.dataset.motion = "on";
     if (!("IntersectionObserver" in window)) return;
 
     const sections = document.querySelectorAll("main > [data-section]:not([hidden])");
@@ -212,41 +280,168 @@
     });
   };
 
+  const createElement = (tag, className, text) => {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (typeof text === "string") element.textContent = text;
+    return element;
+  };
+
+  const addExternalLink = (container, url, label) => {
+    if (typeof url !== "string" || !/^https?:\/\//i.test(url)) return;
+    const link = createElement("a", "future-card-link", label || "Детальніше");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    container.appendChild(link);
+  };
+
+  const createFutureSection = (key, title, intro, items, itemRenderer) => {
+    const section = createElement("section", "future-section section-light");
+    section.id = key;
+    section.dataset.section = key;
+    section.hidden = true;
+    section.setAttribute("aria-hidden", "true");
+
+    const header = createElement("div", "section-label");
+    header.appendChild(createElement("span", "", "BLONSKYI / NEXT CHAPTER"));
+    header.appendChild(createElement("span", "", "COMING SOON"));
+    section.appendChild(header);
+
+    const heading = createElement("h2", "future-section-heading", title);
+    section.appendChild(heading);
+    if (intro) section.appendChild(createElement("p", "future-section-intro", intro));
+
+    const list = createElement("div", "future-card-grid");
+    items.forEach((item) => list.appendChild(itemRenderer(item)));
+    section.appendChild(list);
+    return section;
+  };
+
+  const renderEventCard = (item) => {
+    const card = createElement("article", "future-card");
+    card.appendChild(createElement("p", "eyebrow", item.date || "Дату буде оголошено"));
+    card.appendChild(createElement("h3", "", item.title || "Концерт BLONSKYI"));
+    const place = [item.city, item.venue].filter(Boolean).join(" · ");
+    if (place) card.appendChild(createElement("p", "", place));
+    if (item.description) card.appendChild(createElement("p", "", item.description));
+    if (item.status === "sold_out") card.appendChild(createElement("span", "future-status", "Квитки розпродані"));
+    else if (item.status === "cancelled") card.appendChild(createElement("span", "future-status", "Подію скасовано"));
+    else addExternalLink(card, item.ticket_url, "Квитки ↗");
+    return card;
+  };
+
+  const renderTourCard = (item, europe) => {
+    const card = createElement("article", "future-card");
+    const meta = [item.year, europe ? (item.countries || []).join(", ") : "Україна"].filter(Boolean).join(" · ");
+    if (meta) card.appendChild(createElement("p", "eyebrow", meta));
+    card.appendChild(createElement("h3", "", item.title || "Тур BLONSKYI"));
+    if (item.description) card.appendChild(createElement("p", "", item.description));
+    const dates = Array.isArray(item.dates) ? item.dates : [];
+    if (dates.length) {
+      const dateList = createElement("ul", "future-date-list");
+      dates.forEach((date) => {
+        const line = [date.date, date.city, date.venue].filter(Boolean).join(" · ");
+        const li = createElement("li", "", line);
+        if (date.ticket_url) addExternalLink(li, date.ticket_url, "Квитки ↗");
+        dateList.appendChild(li);
+      });
+      card.appendChild(dateList);
+    } else if (Array.isArray(item.cities) && item.cities.length) {
+      card.appendChild(createElement("p", "", item.cities.join(" · ")));
+    }
+    return card;
+  };
+
+  const renderSimpleCard = (item, kind) => {
+    const card = createElement("article", "future-card");
+    card.appendChild(createElement("h3", "", item.title || (kind === "advertising" ? "Партнерський формат" : "Спільний проєкт")));
+    if (item.format) card.appendChild(createElement("p", "eyebrow", item.format));
+    if (item.description) card.appendChild(createElement("p", "", item.description));
+    addExternalLink(card, item.url, "Переглянути ↗");
+    return card;
+  };
+
+  const addFutureModule = (main, key, config, titleFallback, renderer, visibleItems) => {
+    const items = Array.isArray(visibleItems) ? visibleItems : [];
+    if (config.features?.[key] !== true || !items.length) return;
+    const sectionData = config[key] || {};
+    const section = createFutureSection(
+      key,
+      sectionData.heading || titleFallback,
+      sectionData.intro || "",
+      items,
+      (item) => renderer(item)
+    );
+    section.hidden = false;
+    section.setAttribute("aria-hidden", "false");
+    main.appendChild(section);
+  };
+
+  async function loadFutureModules() {
+    try {
+      const config = await loadYaml("content/future.yml");
+      const main = document.querySelector("main");
+      if (!main) return;
+
+      const visible = (items) => Array.isArray(items)
+        ? items.filter((item) => item && item.visible === true)
+        : [];
+
+      addFutureModule(main, "concerts", config, "Концерти та квитки", renderEventCard,
+        visible(config.concerts?.items));
+
+      addFutureModule(main, "tours_ukraine", config, "Тур Україною",
+        (item) => renderTourCard(item, false), visible(config.tours_ukraine?.items));
+
+      addFutureModule(main, "tours_europe", config, "Тур Європою",
+        (item) => renderTourCard(item, true), visible(config.tours_europe?.items));
+
+      addFutureModule(main, "advertising", config, "Реклама та партнерство",
+        (item) => renderSimpleCard(item, "advertising"), visible(config.advertising?.offers));
+
+      addFutureModule(main, "collaborations", config, "Колаборації",
+        (item) => renderSimpleCard(item, "collaborations"), visible(config.collaborations?.projects));
+
+      window.BLONSKYI_FUTURE_CONTACTS = {
+        advertising: config.advertising?.contact_email || "",
+        collaborations: config.collaborations?.contact_email || ""
+      };
+    } catch (error) {
+      console.error("BLONSKYI CMS — помилка майбутніх модулів:", error);
+    }
+  }
+
   async function loadDesignSettings() {
     try {
       const design = await loadYaml("content/design.yml");
-      const colors = design.colors || {};
       const typography = design.typography || {};
       const root = document.documentElement;
 
-      root.style.setProperty("--site-bg", safeColor(colors.background, "#101722"));
-      root.style.setProperty("--site-surface", safeColor(colors.surface, "#25364f"));
-      root.style.setProperty("--site-text", safeColor(colors.text, "#f3f0eb"));
-      root.style.setProperty("--site-accent", safeColor(colors.accent, "#b8c5d8"));
-      root.style.setProperty("--site-light-bg", safeColor(colors.light_background, "#f3f0eb"));
-      root.style.setProperty("--site-light-text", safeColor(colors.light_text, "#101722"));
-      root.style.setProperty("--site-muted", safeColor(colors.muted, "#59616c"));
+      applyPalette(design, root);
 
-      const bodyFont = allowedBodyFonts.includes(typography.body_font)
-        ? typography.body_font : "DM Sans";
-      const displayFont = allowedDisplayFonts.includes(typography.display_font)
-        ? typography.display_font : "Playfair Display";
-      const baseSize = allowedSizes.includes(typography.base_size)
-        ? typography.base_size : "16px";
-      const headingScale = headingScales[typography.heading_scale] || "1";
+      const bodyFont = bodyFonts.includes(typography.body_font) ? typography.body_font : "DM Sans";
+      const displayFont = displayFonts.includes(typography.display_font) ? typography.display_font : "Playfair Display";
+      const baseSize = allowedSizes.includes(typography.base_size) ? typography.base_size : "16px";
+      const headingScale = headingScales.includes(typography.heading_scale) ? typography.heading_scale : "balanced";
+      const textWidth = ["narrow", "standard", "wide"].includes(typography.text_width)
+        ? typography.text_width : "standard";
 
-      root.style.setProperty("--site-body-font", `"${bodyFont}", sans-serif`);
-      root.style.setProperty("--site-display-font", `"${displayFont}", serif`);
+      root.style.setProperty("--site-body-font", \`"\${bodyFont}", sans-serif\`);
+      root.style.setProperty("--site-display-font", \`"\${displayFont}", serif\`);
       root.style.setProperty("--site-base-size", baseSize);
-      root.setAttribute("data-heading-scale", typography.heading_scale || "normal");
+      root.dataset.headingScale = headingScale;
+      root.dataset.textWidth = textWidth;
       loadFontStylesheet(bodyFont, displayFont);
 
-      setMeta('meta[name="theme-color"]', "content", safeColor(colors.background, "#101722"));
-      applySections(design);
-      applyMotion(design.sections?.motion_enabled !== false);
-      console.info("BLONSKYI: налаштування оформлення застосовано.");
+      const sections = design.sections || {};
+      setSectionVisibility(design);
+      await loadFutureModules();
+      applySectionOrder(design);
+      applyMotion(design.motion || { enabled: sections.motion_enabled !== false });
+      console.info("BLONSKYI: налаштування конструктора застосовано.");
     } catch (error) {
-      console.error("BLONSKYI CMS — помилка налаштувань оформлення:", error);
+      console.error("BLONSKYI CMS — помилка налаштувань конструктора:", error);
     }
   }
 
