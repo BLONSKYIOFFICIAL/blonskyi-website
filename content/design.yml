@@ -19,9 +19,11 @@ sections:
   story: true
   context: true
   music: true
+  youtube_video: true
   release_story: true
   journey: true
   gallery: true
+  instagram: true
   press: true
   next: true
   connect: true
@@ -38,9 +40,11 @@ section_order:
   - story
   - context
   - music
+  - youtube_video
   - release_story
   - journey
   - gallery
+  - instagram
   - press
   - next
   - connect
