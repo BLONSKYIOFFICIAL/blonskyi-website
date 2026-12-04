@@ -1,5 +1,5 @@
-palette: lavender
-custom_colors_enabled: false
+palette: warm
+custom_colors_enabled: true
 colors:
   background: "#101722"
   surface: "#25364f"
