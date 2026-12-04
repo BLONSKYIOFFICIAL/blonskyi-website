@@ -1,5 +1,5 @@
-palette: electric
-custom_colors_enabled: false
+palette: forest
+custom_colors_enabled: true
 colors:
   background: "#101722"
   surface: "#25364f"
