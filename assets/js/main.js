@@ -174,6 +174,16 @@
         if (section) main.appendChild(section);
       });
     }
+
+    let visibleNumber = 0;
+    order.forEach((key) => {
+      if (key === "hero" || !enabled[key]) return;
+      visibleNumber += 1;
+      const label = document.querySelector(`[data-section-number="${key}"]`);
+      if (label) {
+        label.textContent = label.textContent.replace(/^\\d{2}/, String(visibleNumber).padStart(2, "0"));
+      }
+    });
   };
 
   const applyMotion = (enabled) => {
