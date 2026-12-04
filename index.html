@@ -1,103 +1,216 @@
 
-(() => {
-  const repoName = "blonskyi-website";
-  const firstPathPart = location.pathname.split("/").filter(Boolean)[0];
-  const basePath = firstPathPart === repoName ? `/${repoName}/` : "/";
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <meta name="description" content="BLONSKYI — український незалежний артист. Музика, історія, творчість і шлях, який продовжується.">
+  <title>BLONSKYI — історія триває</title>
 
-  const getPath = (obj, path) =>
-    path.split(".").reduce((value, key) => value?.[key], obj);
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
 
-  const resolveAsset = (path) => {
-    if (/^(https?:|data:)/i.test(path)) return path;
-    return basePath + path.replace(/^\/+/, "");
-  };
+<body>
+<header class="site-header">
+  <a class="wordmark" href="#home">BLONSKYI<span>.</span></a>
+  <button class="menu-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+  <nav class="main-nav">
+    <a href="#story">Історія</a>
+    <a href="#music">Музика</a>
+    <a href="#journey">Шлях</a>
+    <a href="#press">У медіа</a>
+    <a href="#visuals">Візуальне</a>
+    <a class="nav-cta" href="#connect">Залишайся поруч ↗</a>
+  </nav>
+</header>
 
-  async function loadSiteContent() {
-    try {
-      const response = await fetch(
-        resolveAsset("content/site.yml"),
-        { cache: "no-store" }
-      );
+<main>
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <p class="eyebrow" data-cms="hero.eyebrow">УКРАЇНСЬКИЙ НЕЗАЛЕЖНИЙ АРТИСТ</p>
+      <h1><span data-cms="hero.title">ІСТОРІЯ</span><br><span data-cms="hero.title_line2">ТРИВАЄ</span></h1>
+      <p class="hero-sub" data-cms="hero.subtitle">Музика, досвід, моменти та шлях, який ще тільки набуває форми.</p>
+      <div class="hero-actions">
+        <a class="button button-light" data-cms-href="hero.primary_url" href="#music" data-cms="hero.primary_label">Слухати музику ↗</a>
+        <a class="text-link" data-cms-href="hero.secondary_url" href="#story" data-cms="hero.secondary_label">Знайомство зі мною ↓</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img data-cms-image="images.hero" alt="BLONSKYI — портрет артиста" style="width:100%;height:100%;object-fit:cover;">
+      <div class="image-placeholder">
+        <span>МІСЦЕ ДЛЯ АВТОРСЬКОГО ПОРТРЕТУ</span>
+        <small>Замінити на реальне фото</small>
+      </div>
+      <div class="image-caption">BLONSKYI / 01</div>
+    </div>
+    <div class="hero-bottom">
+      <span data-cms="hero.bottom_left">НЕ ПЕРСОНА. ЛЮДИНА.</span>
+      <span data-cms="hero.bottom_right">UA · незалежний проєкт</span>
+    </div>
+  </section>
 
-      if (!response.ok) {
-        throw new Error("Не вдалося завантажити content/site.yml");
-      }
+  <section class="section-light" id="story">
+    <div class="section-label"><span>01 / ЗНАЙОМСТВО</span><span>БІЛЬШЕ, НІЖ ІМ’Я</span></div>
+    <div class="intro-grid">
+      <h2 data-cms-html="story.heading">За музикою<br>стоїть <em>людина.</em></h2>
+      <div class="prose">
+        <p data-cms="story.paragraph1"></p>
+        <p data-cms="story.paragraph2"></p>
+        <a class="text-link dark-link" href="#journey">Мій шлях — далі ↓</a>
+      </div>
+    </div>
+  </section>
 
-      if (typeof jsyaml === "undefined") {
-        throw new Error("YAML-бібліотеку не завантажено");
-      }
+  <section class="story-panel">
+    <div class="story-image">
+      <img data-cms-image="images.story" alt="BLONSKYI — творчий шлях" style="width:100%;height:100%;object-fit:cover;">
+      <div class="image-placeholder"><span>ФОТО / КАДР ІЗ ЖИТТЯ</span><small>Візуальний матеріал</small></div>
+    </div>
+    <div class="story-content">
+      <p class="eyebrow">02 / КОНТЕКСТ</p>
+      <h2 data-cms-html="context.heading"></h2>
+      <p data-cms="context.paragraph1"></p>
+      <p data-cms="context.paragraph2"></p>
+    </div>
+  </section>
 
-      const data = jsyaml.load(await response.text()) || {};
+  <section class="section-light" id="music">
+    <div class="section-label"><span>03 / МУЗИКА</span><span>ВИБРАНЕ</span></div>
+    <div class="music-heading">
+      <h2 data-cms-html="music.heading"></h2>
+      <p data-cms="music.intro"></p>
+    </div>
+    <article class="release-card">
+      <div class="cover-placeholder">
+        <img data-cms-image="images.cover" alt="Обкладинка релізу Після Опівночі" style="width:100%;height:100%;object-fit:cover;">
+        <div class="cover-inner">
+          <span>BLONSKYI</span>
+          <strong>ПІСЛЯ<br>ОПІВНОЧІ</strong>
+          <small>2026 · SINGLE</small>
+        </div>
+      </div>
+      <div class="release-info">
+        <p class="eyebrow" data-cms="music.release_kicker"></p>
+        <h3 data-cms="music.release_title"></h3>
+        <p data-cms="music.release_description"></p>
+        <div class="platform-links">
+          <a data-cms-href="links.spotify" href="#" target="_blank" rel="noopener">Spotify ↗</a>
+          <a data-cms-href="links.youtube_music" href="#" target="_blank" rel="noopener">YouTube Music ↗</a>
+          <a data-cms-href="links.apple_music" href="#" target="_blank" rel="noopener">Apple Music ↗</a>
+        </div>
+        <a class="button button-dark" href="#after-midnight">Історія пісні ↓</a>
+      </div>
+    </article>
+  </section>
 
-      document.querySelectorAll("[data-cms]").forEach((el) => {
-        const value = getPath(data, el.dataset.cms);
-        if (value != null) el.textContent = value;
-      });
+  <section class="after-midnight" id="after-midnight">
+    <div class="section-label"><span>04 / ЗА ЛАШТУНКАМИ</span><span>ІСТОРІЯ РЕЛІЗУ</span></div>
+    <div class="am-grid">
+      <div>
+        <p class="eyebrow">THE STORY BEHIND THE SONG</p>
+        <h2 data-cms-html="release_story.heading"></h2>
+      </div>
+      <div class="prose">
+        <p data-cms="release_story.paragraph1"></p>
+        <p data-cms="release_story.paragraph2"></p>
+        <a class="text-link" data-cms-href="links.spotify" href="#" target="_blank" rel="noopener">Послухати трек ↗</a>
+      </div>
+    </div>
+    <div class="timeline">
+      <div><span>01</span><h3 data-cms="release_story.step1_title"></h3><p data-cms="release_story.step1_text"></p></div>
+      <div><span>02</span><h3 data-cms="release_story.step2_title"></h3><p data-cms="release_story.step2_text"></p></div>
+      <div><span>03</span><h3 data-cms="release_story.step3_title"></h3><p data-cms="release_story.step3_text"></p></div>
+      <div><span>04</span><h3 data-cms="release_story.step4_title"></h3><p data-cms="release_story.step4_text"></p></div>
+    </div>
+  </section>
 
-      document.querySelectorAll("[data-cms-html]").forEach((el) => {
-        const value = getPath(data, el.dataset.cmsHtml);
-        if (value != null) el.innerHTML = value;
-      });
+  <section class="section-light" id="journey">
+    <div class="section-label"><span>05 / ТЕПЕР</span><span>ЖИТТЯ НЕ СТАВИТЬСЯ НА ПАУЗУ</span></div>
+    <div class="present-grid">
+      <div class="present-image">
+        <img data-cms-image="images.journey" alt="Візуальний момент із життя BLONSKYI" style="width:100%;height:100%;object-fit:cover;">
+        <div class="image-placeholder"><span>ФОТО / ВІЗУАЛЬНИЙ МОМЕНТ</span><small>Без службових деталей</small></div>
+      </div>
+      <div class="present-text">
+        <h2 data-cms-html="journey.heading"></h2>
+        <p data-cms="journey.paragraph1"></p>
+        <p data-cms="journey.paragraph2"></p>
+      </div>
+    </div>
+  </section>
 
-      document.querySelectorAll("[data-cms-href]").forEach((el) => {
-        const value = getPath(data, el.dataset.cmsHref);
-        if (value) el.href = value;
-      });
+  <section class="visual-world" id="visuals">
+    <div class="section-label"><span>06 / ВІЗУАЛЬНИЙ СВІТ</span><span>КАДРИ, МОМЕНТИ, ФРАГМЕНТИ</span></div>
+    <h2 data-cms-html="gallery.heading"></h2>
+    <div class="gallery">
+      <div class="gallery-item tall">
+        <img data-cms-image="images.gallery1" alt="Портрет BLONSKYI" style="width:100%;height:100%;object-fit:cover;">
+        <div class="image-placeholder"><span>01 / ПОРТРЕТ</span></div>
+      </div>
+      <div class="gallery-item">
+        <img data-cms-image="images.gallery2" alt="Нічний кадр" style="width:100%;height:100%;object-fit:cover;">
+        <div class="image-placeholder"><span>02 / НІЧ</span></div>
+      </div>
+      <div class="gallery-item">
+        <img data-cms-image="images.gallery3" alt="За лаштунками" style="width:100%;height:100%;object-fit:cover;">
+        <div class="image-placeholder"><span>03 / ЗА ЛАШТУНКАМИ</span></div>
+      </div>
+      <div class="gallery-item wide">
+        <img data-cms-image="images.gallery4" alt="Кадр із життя" style="width:100%;height:100%;object-fit:cover;">
+        <div class="image-placeholder"><span>04 / КАДР ІЗ ЖИТТЯ</span></div>
+      </div>
+    </div>
+  </section>
 
-      document.querySelectorAll("[data-cms-image]").forEach((el) => {
-        const value = getPath(data, el.dataset.cmsImage);
-        if (!value) return;
+  <section class="section-light" id="press">
+    <div class="section-label"><span>07 / У МЕДІА</span><span>IN THE PRESS</span></div>
+    <h2 data-cms-html="press.heading"></h2>
+    <div class="press-list">
+      <a data-cms-href="press.article1_url" href="#" target="_blank" rel="noopener">
+        <div><span class="eyebrow" data-cms="press.article1_source"></span><h3 data-cms="press.article1_title"></h3></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a data-cms-href="press.article2_url" href="#" target="_blank" rel="noopener">
+        <div><span class="eyebrow" data-cms="press.article2_source"></span><h3 data-cms="press.article2_title"></h3></div>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
 
-        el.onload = () => {
-          el.style.display = "block";
-          const placeholder = el.parentElement?.querySelector(
-            ".image-placeholder, .cover-inner"
-          );
-          if (placeholder) placeholder.style.display = "none";
-        };
+  <section class="next-chapter">
+    <p class="eyebrow">08 / ДАЛІ</p>
+    <h2 data-cms-html="next.heading"></h2>
+    <p data-cms="next.text"></p>
+  </section>
 
-        el.onerror = () => {
-          console.error("Не вдалося завантажити зображення:", el.src);
-        };
+  <section class="connect" id="connect">
+    <div class="connect-top">
+      <p class="eyebrow">09 / ЗАЛИШАЙСЯ ПОРУЧ</p>
+      <h2 data-cms-html="connect.heading"></h2>
+      <p data-cms="connect.text"></p>
+    </div>
+    <div class="social-links">
+      <a data-cms-href="links.instagram" href="#" target="_blank" rel="noopener">Instagram ↗</a>
+      <a data-cms-href="links.tiktok" href="#" target="_blank" rel="noopener">TikTok ↗</a>
+      <a data-cms-href="links.youtube" href="#" target="_blank" rel="noopener">YouTube ↗</a>
+      <a data-cms-href="links.telegram" href="#" target="_blank" rel="noopener">Telegram ↗</a>
+      <a data-cms-href="links.donatello" href="#" target="_blank" rel="noopener">Підтримати ↗</a>
+      <a data-cms-href="links.email" href="mailto:blonskyipavlo@gmail.com">Написати ↗</a>
+    </div>
+  </section>
+</main>
 
-        el.src = resolveAsset(value);
-      });
+<footer>
+  <a class="wordmark" href="#home">BLONSKYI<span>.</span></a>
+  <p>© <span id="year"></span> BLONSKYI · ІСТОРІЯ ТРИВАЄ</p>
+  <a href="#home">На початок ↑</a>
+</footer>
 
-      if (data.site?.title) {
-        document.title = data.site.title;
-      }
-
-      if (data.site?.description) {
-        document.querySelector('meta[name="description"]')
-          ?.setAttribute("content", data.site.description);
-      }
-
-    } catch (error) {
-      console.error("BLONSKYI CMS:", error);
-    }
-  }
-
-  const toggle = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".main-nav");
-
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(isOpen));
-      toggle.textContent = isOpen ? "✕" : "☰";
-    });
-
-    nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.textContent = "☰";
-      });
-    });
-  }
-
-  const year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
-
-  loadSiteContent();
-})();
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
