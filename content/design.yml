@@ -1,3 +1,5 @@
+palette: midnight
+custom_colors_enabled: false
 colors:
   background: "#101722"
   surface: "#25364f"
@@ -10,7 +12,8 @@ typography:
   body_font: "DM Sans"
   display_font: "Playfair Display"
   base_size: "16px"
-  heading_scale: "normal"
+  heading_scale: balanced
+  text_width: standard
 sections:
   hero: true
   story: true
@@ -22,7 +25,14 @@ sections:
   press: true
   next: true
   connect: true
-  motion_enabled: true
+  header: true
+  footer: true
+motion:
+  enabled: true
+  style: rise
+  speed: normal
+  hover_effects: true
+  respect_reduced_motion: true
 section_order:
   - hero
   - story
@@ -34,3 +44,8 @@ section_order:
   - press
   - next
   - connect
+  - concerts
+  - tours_ukraine
+  - tours_europe
+  - advertising
+  - collaborations
