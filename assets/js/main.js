@@ -1,93 +1,207 @@
-
 (() => {
   "use strict";
 
   const repoName = "blonskyi-website";
-  const pathParts = location.pathname.split("/").filter(Boolean);
-  const basePath = pathParts[0] === repoName
-    ? `/${repoName}/`
-    : "/";
+  const pathParts = window.location.pathname.split("/").filter(Boolean);
+  const basePath = pathParts[0] === repoName ? `/${repoName}/` : "/";
 
-  const getPath = (obj, path) => {
+  const getPath = (object, path) => {
     if (!path) return undefined;
-    return path.split(".").reduce(
-      (value, key) => value?.[key],
-      obj
-    );
+    return path.split(".").reduce((value, key) => value?.[key], object);
   };
 
   const resolveAsset = (path) => {
     if (!path) return "";
-    if (/^(https?:|data:|mailto:|tel:|#)/i.test(path)) {
-      return path;
-    }
+    if (/^(https?:|data:|mailto:|tel:|#)/i.test(path)) return path;
     return basePath + path.replace(/^\/+/, "");
+  };
+
+  const loadYaml = async (path) => {
+    const response = await fetch(resolveAsset(path), { cache: "no-store" });
+    if (!response.ok) throw new Error(`Не вдалося завантажити ${path}: ${response.status}`);
+    if (typeof window.jsyaml === "undefined") throw new Error("YAML-бібліотеку не завантажено");
+    return window.jsyaml.load(await response.text()) || {};
+  };
+
+  const setMeta = (selector, attribute, value) => {
+    if (value) document.querySelector(selector)?.setAttribute(attribute, value);
   };
 
   async function loadSiteContent() {
     try {
-      const response = await fetch(
-        resolveAsset("content/site.yml"),
-        { cache: "no-store" }
-      );
+      const data = await loadYaml("content/site.yml");
 
-      if (!response.ok) {
-        throw new Error("Failed to load content/site.yml: " + response.status);
-      }
-
-      if (typeof jsyaml === "undefined") {
-        throw new Error("YAML library is not available");
-      }
-
-      const data = jsyaml.load(await response.text()) || {};
-
-      document.querySelectorAll("[data-cms]").forEach((el) => {
-        const value = getPath(data, el.dataset.cms);
-        if (value != null) el.textContent = value;
+      document.querySelectorAll("[data-cms]").forEach((element) => {
+        const value = getPath(data, element.dataset.cms);
+        if (value != null) element.textContent = value;
       });
 
-      document.querySelectorAll("[data-cms-html]").forEach((el) => {
-        const value = getPath(data, el.dataset.cmsHtml);
-        if (value != null) el.innerHTML = value;
+      document.querySelectorAll("[data-cms-html]").forEach((element) => {
+        const value = getPath(data, element.dataset.cmsHtml);
+        if (value != null) element.innerHTML = value;
       });
 
-      document.querySelectorAll("[data-cms-href]").forEach((el) => {
-        const value = getPath(data, el.dataset.cmsHref);
-        if (value) el.href = resolveAsset(value);
+      document.querySelectorAll("[data-cms-href]").forEach((element) => {
+        const value = getPath(data, element.dataset.cmsHref);
+        if (value) element.href = resolveAsset(value);
       });
 
-      document.querySelectorAll("[data-cms-image]").forEach((el) => {
-        const value = getPath(data, el.dataset.cmsImage);
+      document.querySelectorAll("[data-cms-image]").forEach((element) => {
+        const value = getPath(data, element.dataset.cmsImage);
         if (!value) return;
 
-        el.onload = () => {
-          el.style.display = "block";
-          const placeholder = el.parentElement?.querySelector(
+        element.onload = () => {
+          element.style.display = "block";
+          const placeholder = element.parentElement?.querySelector(
             ".image-placeholder, .cover-inner"
           );
           if (placeholder) placeholder.style.display = "none";
         };
 
-        el.onerror = () => {
-          console.error("Image failed to load:", el.src);
+        element.onerror = () => {
+          element.style.display = "none";
+          console.error("Не вдалося завантажити зображення:", element.src);
         };
 
-        el.src = resolveAsset(value);
+        element.src = resolveAsset(value);
       });
 
-      if (data.site?.title) {
-        document.title = data.site.title;
-      }
-
-      if (data.site?.description) {
-        document.querySelector('meta[name="description"]')
-          ?.setAttribute("content", data.site.description);
-      }
-
-      console.info("BLONSKYI CMS content loaded successfully.");
-
+      if (data.site?.title) document.title = data.site.title;
+      setMeta('meta[name="description"]', "content", data.site?.description);
+      console.info("BLONSKYI: контент завантажено.");
     } catch (error) {
-      console.error("BLONSKYI CMS error:", error);
+      console.error("BLONSKYI CMS — помилка контенту:", error);
+    }
+  }
+
+  const allowedBodyFonts = [
+    "DM Sans", "Inter", "Manrope", "Montserrat", "Roboto", "Lato"
+  ];
+  const allowedDisplayFonts = [
+    "Playfair Display", "Cormorant Garamond", "Lora", "Merriweather"
+  ];
+  const allowedSizes = ["15px", "16px", "17px", "18px"];
+  const headingScales = { compact: "0.9", normal: "1", large: "1.1" };
+  const allowedSections = [
+    "hero", "story", "context", "music", "release_story",
+    "journey", "gallery", "press", "next", "connect"
+  ];
+
+  const safeColor = (value, fallback) =>
+    typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
+
+  const loadFontStylesheet = (bodyFont, displayFont) => {
+    const link = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
+    if (!link) return;
+    const family = (name) => encodeURIComponent(name).replace(/%20/g, "+");
+    link.href =
+      "https://fonts.googleapis.com/css2?family=" +
+      family(bodyFont) +
+      ":wght@400;500;600;700&family=" +
+      family(displayFont) +
+      ":wght@400;500;600;700&display=swap";
+  };
+
+  const applySections = (design) => {
+    const sectionSettings = design.sections || {};
+    const enabled = {};
+
+    allowedSections.forEach((key) => {
+      enabled[key] = sectionSettings[key] !== false;
+      const section = document.querySelector(`main > [data-section="${key}"]`);
+      if (section) {
+        section.hidden = !enabled[key];
+        section.setAttribute("aria-hidden", String(!enabled[key]));
+      }
+    });
+
+    document.querySelectorAll("[data-section-link]").forEach((link) => {
+      const key = link.dataset.sectionLink;
+      if (Object.prototype.hasOwnProperty.call(enabled, key)) {
+        link.hidden = !enabled[key];
+      }
+    });
+
+    const requestedOrder = Array.isArray(design.section_order)
+      ? design.section_order.filter((key, index, list) =>
+          allowedSections.includes(key) && list.indexOf(key) === index
+        )
+      : [];
+    const order = [
+      ...requestedOrder,
+      ...allowedSections.filter((key) => !requestedOrder.includes(key))
+    ];
+    const main = document.querySelector("main");
+
+    if (main) {
+      order.forEach((key) => {
+        const section = main.querySelector(`:scope > [data-section="${key}"]`);
+        if (section) main.appendChild(section);
+      });
+    }
+  };
+
+  const applyMotion = (enabled) => {
+    const root = document.documentElement;
+    if (!enabled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.setAttribute("data-motion", "off");
+      return;
+    }
+
+    root.removeAttribute("data-motion");
+    if (!("IntersectionObserver" in window)) return;
+
+    const sections = document.querySelectorAll("main > [data-section]:not([hidden])");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+    sections.forEach((section) => {
+      section.classList.add("site-reveal");
+      observer.observe(section);
+    });
+  };
+
+  async function loadDesignSettings() {
+    try {
+      const design = await loadYaml("content/design.yml");
+      const colors = design.colors || {};
+      const typography = design.typography || {};
+      const root = document.documentElement;
+
+      root.style.setProperty("--site-bg", safeColor(colors.background, "#101722"));
+      root.style.setProperty("--site-surface", safeColor(colors.surface, "#25364f"));
+      root.style.setProperty("--site-text", safeColor(colors.text, "#f3f0eb"));
+      root.style.setProperty("--site-accent", safeColor(colors.accent, "#b8c5d8"));
+      root.style.setProperty("--site-light-bg", safeColor(colors.light_background, "#f3f0eb"));
+      root.style.setProperty("--site-light-text", safeColor(colors.light_text, "#101722"));
+      root.style.setProperty("--site-muted", safeColor(colors.muted, "#59616c"));
+
+      const bodyFont = allowedBodyFonts.includes(typography.body_font)
+        ? typography.body_font : "DM Sans";
+      const displayFont = allowedDisplayFonts.includes(typography.display_font)
+        ? typography.display_font : "Playfair Display";
+      const baseSize = allowedSizes.includes(typography.base_size)
+        ? typography.base_size : "16px";
+      const headingScale = headingScales[typography.heading_scale] || "1";
+
+      root.style.setProperty("--site-body-font", `"${bodyFont}", sans-serif`);
+      root.style.setProperty("--site-display-font", `"${displayFont}", serif`);
+      root.style.setProperty("--site-base-size", baseSize);
+      root.style.setProperty("--site-heading-scale", headingScale);
+      loadFontStylesheet(bodyFont, displayFont);
+
+      setMeta('meta[name="theme-color"]', "content", safeColor(colors.background, "#101722"));
+      applySections(design);
+      applyMotion(design.sections?.motion_enabled !== false);
+      console.info("BLONSKYI: налаштування оформлення застосовано.");
+    } catch (error) {
+      console.error("BLONSKYI CMS — помилка налаштувань оформлення:", error);
     }
   }
 
@@ -111,10 +225,8 @@
   }
 
   const year = document.getElementById("year");
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
+  if (year) year.textContent = new Date().getFullYear();
 
   loadSiteContent();
+  loadDesignSettings();
 })();
-
