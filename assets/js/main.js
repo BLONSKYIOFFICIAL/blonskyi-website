@@ -68,6 +68,41 @@
 
       if (data.site?.title) document.title = data.site.title;
       setMeta('meta[name="description"]', "content", data.site?.description);
+      setMeta('meta[property="og:title"]', "content", data.site?.title);
+      setMeta('meta[property="og:description"]', "content", data.site?.description);
+      setMeta('meta[name="twitter:title"]', "content", data.site?.title);
+      setMeta('meta[name="twitter:description"]', "content", data.site?.description);
+
+      const canonicalUrl = window.location.origin + basePath;
+      setMeta('meta[property="og:url"]', "content", canonicalUrl);
+      const canonicalLink = document.querySelector('link[rel="canonical"]');
+      if (canonicalLink) canonicalLink.href = canonicalUrl;
+
+      const socialPreview = data.images?.social_preview || data.images?.cover || data.images?.hero;
+      if (socialPreview) {
+        const previewUrl = resolveAsset(socialPreview);
+        setMeta('meta[property="og:image"]', "content", previewUrl);
+        setMeta('meta[name="twitter:image"]', "content", previewUrl);
+        setMeta('meta[name="twitter:card"]', "content", "summary_large_image");
+      } else {
+        setMeta('meta[name="twitter:card"]', "content", "summary");
+      }
+
+      const structuredDataElement = document.getElementById("artist-structured-data");
+      if (structuredDataElement) {
+        try {
+          const structuredData = JSON.parse(structuredDataElement.textContent);
+          structuredData.name = "BLONSKYI";
+          structuredData.url = canonicalUrl;
+          structuredData.sameAs = Object.values(data.links || {}).filter(
+            (value) => typeof value === "string" && /^https?:\\/\\//i.test(value)
+          );
+          structuredDataElement.textContent = JSON.stringify(structuredData);
+        } catch (schemaError) {
+          console.error("BLONSKYI: не вдалося оновити структуровані дані.", schemaError);
+        }
+      }
+
       console.info("BLONSKYI: контент завантажено.");
     } catch (error) {
       console.error("BLONSKYI CMS — помилка контенту:", error);
