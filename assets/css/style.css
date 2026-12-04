@@ -434,3 +434,305 @@ html[data-hover-effects="off"] button:hover {
   border-bottom: 1px solid currentColor;
   font-weight: 700;
 }
+
+
+/* =========================================================
+   BLONSKYI — responsive layout hardening
+   Desktop / laptop / tablet / mobile
+   ========================================================= */
+
+/* Prevent long CMS text, links and headings from forcing grid overflow. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+body { min-width: 320px; }
+main, main > section, footer, .site-header { min-width: 0; }
+main > section { scroll-margin-top: 100px; }
+h1, h2, h3, p, a, li, span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+img, video, iframe { max-width: 100%; }
+p { text-wrap: pretty; }
+
+/* Header: keep the complete navigation usable even with every future link enabled. */
+.site-header {
+  min-height: 72px;
+  gap: 18px;
+}
+.wordmark { flex: 0 0 auto; white-space: nowrap; }
+.main-nav {
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 10px;
+}
+.main-nav a { line-height: 1.35; }
+.menu-toggle {
+  flex: 0 0 auto;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Future sections: natural card height, stable columns and readable text. */
+.future-section {
+  width: 100%;
+  padding: clamp(56px, 7vw, 112px) clamp(20px, 5vw, 80px);
+  overflow: clip;
+}
+.future-section > * { width: 100%; max-width: 1440px; margin-left: auto; margin-right: auto; }
+.future-section .section-label {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  margin-bottom: clamp(24px, 3vw, 42px);
+  line-height: 1.5;
+}
+.future-section-heading {
+  max-width: 960px;
+  font-size: clamp(2.35rem, 5.2vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  margin: 0 0 22px;
+}
+.future-section-intro {
+  width: min(100%, 760px);
+  max-width: 760px;
+  margin: 0 0 clamp(26px, 3vw, 42px);
+  line-height: 1.75;
+  font-size: clamp(.98rem, 1.2vw, 1.08rem);
+}
+.future-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(14px, 1.6vw, 24px);
+}
+.future-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  height: auto;
+  padding: clamp(20px, 2.2vw, 30px);
+  gap: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.future-card > * { max-width: 100%; }
+.future-card h3 {
+  width: 100%;
+  font-size: clamp(1.18rem, 1.55vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+  margin: 0;
+}
+.future-card p {
+  width: 100%;
+  font-size: .96rem;
+  line-height: 1.7;
+}
+.future-card .eyebrow {
+  font-size: .7rem;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  margin: 0;
+}
+.future-card-link {
+  align-self: flex-start;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.5;
+  margin-top: auto;
+}
+.future-status {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.45;
+}
+.future-date-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  min-width: 0;
+}
+.future-date-list li {
+  padding: 9px 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.future-date-list .future-card-link {
+  display: table;
+  margin: 5px 0 0;
+}
+.future-empty-state {
+  min-height: 220px;
+  height: auto;
+  padding: clamp(24px, 3vw, 42px);
+  align-items: flex-start;
+}
+.future-empty-state h3 { font-size: clamp(1.35rem, 2vw, 1.9rem); }
+.future-empty-state p:last-child { max-width: 680px; }
+
+/* General page grids should shrink cleanly instead of overlapping. */
+.hero, .intro-grid, .story-panel, .release-card, .am-grid,
+.present-grid, .timeline, .gallery, .social-links {
+  min-width: 0;
+}
+.hero > *, .intro-grid > *, .story-panel > *, .release-card > *,
+.am-grid > *, .present-grid > *, .timeline > *, .gallery > *,
+.social-links > * { min-width: 0; }
+.hero h1, .intro-grid h2, .music-heading h2, .press h2,
+.visual-world h2, .present-text h2, .next-chapter h2,
+.connect h2, .story-content h2, .after-midnight h2 {
+  max-width: 100%;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-wrap: balance;
+}
+.section-label { align-items: flex-start; flex-wrap: wrap; line-height: 1.5; }
+.hero-actions { flex-wrap: wrap; }
+.platform-links { align-items: flex-start; }
+.press-list a { align-items: flex-start; }
+.press-list a > div { min-width: 0; }
+.press-list h3 { overflow-wrap: anywhere; }
+.timeline > div { min-width: 0; }
+.gallery { grid-auto-rows: minmax(180px, auto); }
+.gallery-item { min-width: 0; overflow: hidden; }
+footer { flex-wrap: wrap; }
+
+/* Laptop and smaller desktop: collapse the long nav into the accessible menu. */
+@media (max-width: 1100px) {
+  .site-header { padding: 12px clamp(20px, 4vw, 48px); }
+  .menu-toggle { display: inline-flex; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    max-height: min(78vh, 680px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px clamp(20px, 4vw, 48px) 24px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    background: var(--site-bg, #101722);
+    border-bottom: 1px solid color-mix(in srgb, var(--site-text) 15%, transparent);
+    box-shadow: 0 18px 30px rgba(0,0,0,.22);
+    font-size: .95rem;
+  }
+  .main-nav.open { display: flex; }
+  .main-nav a {
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    line-height: 1.4;
+    border-bottom: 1px solid color-mix(in srgb, var(--site-text) 10%, transparent);
+  }
+  .main-nav .nav-cta {
+    width: fit-content;
+    margin-top: 12px;
+    padding: 10px 16px !important;
+  }
+  .hero { gap: 3vw; }
+  .hero-image { min-height: 480px; }
+  .future-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Tablet portrait and compact laptop. */
+@media (max-width: 850px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-image { height: min(68vw, 620px); min-height: 360px; }
+  .hero-bottom { position: static; grid-column: 1 / -1; flex-wrap: wrap; gap: 10px 24px; }
+  .intro-grid, .story-panel, .release-card, .am-grid, .present-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .story-panel { min-height: 0; }
+  .story-image { min-height: 380px; }
+  .story-content { padding: clamp(36px, 7vw, 64px); }
+  .release-card { max-width: 720px; }
+  .release-card > * { min-width: 0; }
+  .cover-placeholder { width: min(100%, 520px); margin-inline: auto; }
+  .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .present-image { height: clamp(300px, 58vw, 480px); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: clamp(180px, 30vw, 280px); }
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-item.wide { grid-column: span 2; }
+  .social-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .music-heading { align-items: flex-start; }
+}
+
+/* Phones: one-column content, comfortable gutters and no horizontal scrolling. */
+@media (max-width: 620px) {
+  html { scroll-padding-top: 76px; }
+  body { min-width: 320px; }
+  .site-header { min-height: 64px; padding: 9px 18px; }
+  .wordmark { font-size: 1rem; }
+  .hero { padding: 48px 20px 24px; gap: 26px; }
+  .hero h1 { font-size: clamp(3.1rem, 16vw, 5.2rem); line-height: .94; letter-spacing: -.07em; }
+  .hero-image { height: 112vw; min-height: 300px; max-height: 520px; }
+  .hero-bottom { font-size: .62rem; letter-spacing: .1em; }
+  .hero-actions { gap: 16px; }
+  .button { min-height: 46px; }
+  .section-light, .after-midnight, .visual-world, .connect,
+  .next-chapter { padding: 58px 20px; }
+  .section-label { gap: 8px 16px; margin-bottom: 30px; font-size: .58rem; letter-spacing: .1em; }
+  .intro-grid { gap: 26px; }
+  .intro-grid h2, .music-heading h2, .press h2, .visual-world h2,
+  .present-text h2, .next-chapter h2, .connect h2,
+  .story-content h2, .after-midnight h2 {
+    font-size: clamp(2.35rem, 11.5vw, 3.8rem);
+    line-height: 1.04;
+    letter-spacing: -.05em;
+  }
+  .story-image { min-height: 300px; padding: 20px; }
+  .story-content { padding: 54px 20px; }
+  .music-heading { display: block; margin-bottom: 36px; }
+  .music-heading p { margin-top: 18px; }
+  .release-card { gap: 28px; }
+  .cover-placeholder { width: 100%; max-width: 420px; }
+  .release-info h3 { font-size: 1.65rem; }
+  .platform-links { gap: 12px 18px; }
+  .am-grid { gap: 26px; margin: 34px 0; }
+  .timeline { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .timeline > div { padding: 0 0 16px; border-bottom: 1px solid color-mix(in srgb, var(--site-text) 15%, transparent); }
+  .present-grid { gap: 26px; }
+  .present-image { height: 92vw; min-height: 260px; max-height: 420px; }
+  .gallery { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 250px; gap: 12px; }
+  .gallery-item.tall, .gallery-item.wide { grid-column: auto; grid-row: auto; }
+  .press h2 { margin-bottom: 32px; }
+  .press-list a { padding: 22px 0; }
+  .press-list h3 { font-size: 1.05rem; line-height: 1.4; }
+  .social-links { grid-template-columns: minmax(0, 1fr); margin-top: 38px; }
+  .social-links a { padding: 18px 0; }
+  footer { padding: 22px 20px; gap: 12px; }
+  .future-section { padding: 58px 20px; }
+  .future-section-heading { font-size: clamp(2.2rem, 11vw, 3.6rem); line-height: 1.05; letter-spacing: -.045em; }
+  .future-section-intro { margin-bottom: 26px; font-size: .96rem; }
+  .future-card-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .future-card { padding: 22px 20px; gap: 12px; }
+  .future-card h3 { font-size: 1.2rem; }
+  .future-card p { font-size: .94rem; }
+  .future-empty-state { min-height: 190px; }
+}
+
+/* Very narrow phones. */
+@media (max-width: 380px) {
+  .hero, .section-light, .after-midnight, .visual-world, .connect,
+  .next-chapter, .future-section { padding-left: 16px; padding-right: 16px; }
+  .hero h1 { font-size: clamp(2.85rem, 15vw, 3.8rem); }
+  .future-card { padding: 19px 16px; }
+  .site-header { padding-inline: 16px; }
+}
+
+/* Respect reduced motion without leaving content hidden. */
+@media (prefers-reduced-motion: reduce) {
+  .site-reveal { opacity: 1 !important; transform: none !important; }
+}
