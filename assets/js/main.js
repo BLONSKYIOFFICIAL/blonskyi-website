@@ -1,4 +1,3 @@
-
 (() => {
   const repoName = "blonskyi-website";
   const firstPathPart = location.pathname.split("/").filter(Boolean)[0];
