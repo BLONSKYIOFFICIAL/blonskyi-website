@@ -235,9 +235,11 @@ content:
           - { name: story, label: "Знайомство", type: boolean }
           - { name: context, label: "Контекст", type: boolean }
           - { name: music, label: "Музика", type: boolean }
+          - { name: youtube_video, label: "Офіційне YouTube-відео", type: boolean }
           - { name: release_story, label: "Історія релізу", type: boolean }
           - { name: journey, label: "Мій шлях", type: boolean }
           - { name: gallery, label: "Візуальна галерея", type: boolean }
+          - { name: instagram, label: "Стрічка Instagram", type: boolean }
           - { name: press, label: "Публікації в медіа", type: boolean }
           - { name: next, label: "Що буде далі", type: boolean }
           - { name: connect, label: "Контакти та соцмережі", type: boolean }
@@ -278,9 +280,11 @@ content:
             - { value: story, label: "Знайомство" }
             - { value: context, label: "Контекст" }
             - { value: music, label: "Музика" }
+            - { value: youtube_video, label: "YouTube-відео" }
             - { value: release_story, label: "Історія релізу" }
             - { value: journey, label: "Мій шлях" }
             - { value: gallery, label: "Візуальна галерея" }
+            - { value: instagram, label: "Instagram" }
             - { value: press, label: "Публікації в медіа" }
             - { value: next, label: "Що буде далі" }
             - { value: connect, label: "Контакти" }
