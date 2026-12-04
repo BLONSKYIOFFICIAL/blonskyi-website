@@ -330,6 +330,20 @@ html[data-hover-effects="off"] button:hover {
   border: 1px solid color-mix(in srgb, var(--site-light-text) 18%, transparent);
   background: color-mix(in srgb, var(--site-light-bg) 92%, var(--site-accent));
 }
+.future-empty-state {
+  grid-column: 1 / -1;
+  min-height: 210px;
+  justify-content: center;
+  border-style: dashed;
+  background: color-mix(in srgb, var(--site-light-bg) 96%, var(--site-accent));
+}
+.future-empty-state h3 {
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  letter-spacing: -.035em;
+}
+.future-empty-state .eyebrow {
+  color: var(--site-accent);
+}
 .future-card h3 {
   margin: 0;
   font-size: 1.35rem;
