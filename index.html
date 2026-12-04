@@ -19,17 +19,17 @@
   <a class="wordmark" href="#home">BLONSKYI<span>.</span></a>
   <button class="menu-toggle" aria-label="Меню" aria-expanded="false">☰</button>
   <nav class="main-nav">
-    <a href="#story">Історія</a>
-    <a href="#music">Музика</a>
-    <a href="#journey">Шлях</a>
-    <a href="#press">У медіа</a>
-    <a href="#visuals">Візуальне</a>
-    <a class="nav-cta" href="#connect">Залишайся поруч ↗</a>
+    <a href="#story" data-section-link="story">Історія</a>
+    <a href="#music" data-section-link="music">Музика</a>
+    <a href="#journey" data-section-link="journey">Шлях</a>
+    <a href="#press" data-section-link="press">У медіа</a>
+    <a href="#visuals" data-section-link="gallery">Візуальне</a>
+    <a class="nav-cta" href="#connect" data-section-link="connect">Залишайся поруч ↗</a>
   </nav>
 </header>
 
 <main>
-  <section class="hero" id="home">
+  <section class="hero" id="home" data-section="hero">
     <div class="hero-copy">
       <p class="eyebrow" data-cms="hero.eyebrow">УКРАЇНСЬКИЙ НЕЗАЛЕЖНИЙ АРТИСТ</p>
       <h1><span data-cms="hero.title">ІСТОРІЯ</span><br><span data-cms="hero.title_line2">ТРИВАЄ</span></h1>
@@ -53,7 +53,7 @@
     </div>
   </section>
 
-  <section class="section-light" id="story">
+  <section class="section-light" id="story" data-section="story">
     <div class="section-label"><span>01 / ЗНАЙОМСТВО</span><span>БІЛЬШЕ, НІЖ ІМ’Я</span></div>
     <div class="intro-grid">
       <h2 data-cms-html="story.heading">За музикою<br>стоїть <em>людина.</em></h2>
@@ -65,7 +65,7 @@
     </div>
   </section>
 
-  <section class="story-panel">
+  <section class="story-panel" data-section="context">
     <div class="story-image">
       <img data-cms-image="images.story" alt="BLONSKYI — творчий шлях" style="width:100%;height:100%;object-fit:cover;">
       <div class="image-placeholder"><span>ФОТО / КАДР ІЗ ЖИТТЯ</span><small>Візуальний матеріал</small></div>
@@ -78,7 +78,7 @@
     </div>
   </section>
 
-  <section class="section-light" id="music">
+  <section class="section-light" id="music" data-section="music">
     <div class="section-label"><span>03 / МУЗИКА</span><span>ВИБРАНЕ</span></div>
     <div class="music-heading">
       <h2 data-cms-html="music.heading"></h2>
@@ -107,7 +107,7 @@
     </article>
   </section>
 
-  <section class="after-midnight" id="after-midnight">
+  <section class="after-midnight" id="after-midnight" data-section="release_story">
     <div class="section-label"><span>04 / ЗА ЛАШТУНКАМИ</span><span>ІСТОРІЯ РЕЛІЗУ</span></div>
     <div class="am-grid">
       <div>
@@ -128,7 +128,7 @@
     </div>
   </section>
 
-  <section class="section-light" id="journey">
+  <section class="section-light" id="journey" data-section="journey">
     <div class="section-label"><span>05 / ТЕПЕР</span><span>ЖИТТЯ НЕ СТАВИТЬСЯ НА ПАУЗУ</span></div>
     <div class="present-grid">
       <div class="present-image">
@@ -143,7 +143,7 @@
     </div>
   </section>
 
-  <section class="visual-world" id="visuals">
+  <section class="visual-world" id="visuals" data-section="gallery">
     <div class="section-label"><span>06 / ВІЗУАЛЬНИЙ СВІТ</span><span>КАДРИ, МОМЕНТИ, ФРАГМЕНТИ</span></div>
     <h2 data-cms-html="gallery.heading"></h2>
     <div class="gallery">
@@ -166,7 +166,7 @@
     </div>
   </section>
 
-  <section class="section-light" id="press">
+  <section class="section-light" id="press" data-section="press">
     <div class="section-label"><span>07 / У МЕДІА</span><span>IN THE PRESS</span></div>
     <h2 data-cms-html="press.heading"></h2>
     <div class="press-list">
@@ -181,13 +181,13 @@
     </div>
   </section>
 
-  <section class="next-chapter">
+  <section class="next-chapter" data-section="next">
     <p class="eyebrow">08 / ДАЛІ</p>
     <h2 data-cms-html="next.heading"></h2>
     <p data-cms="next.text"></p>
   </section>
 
-  <section class="connect" id="connect">
+  <section class="connect" id="connect" data-section="connect">
     <div class="connect-top">
       <p class="eyebrow">09 / ЗАЛИШАЙСЯ ПОРУЧ</p>
       <h2 data-cms-html="connect.heading"></h2>
