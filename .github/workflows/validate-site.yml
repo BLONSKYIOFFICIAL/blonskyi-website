@@ -25,4 +25,4 @@ jobs:
         run: |
           ruby -e 'require "yaml"; ARGV.each { |file| YAML.parse_file(file); puts "Valid YAML: #{file}" }' .pages.yml content/site.yml content/design.yml
       - name: Check patch whitespace
-        run: git diff --check
+        run: git diff --check origin/main...HEAD
