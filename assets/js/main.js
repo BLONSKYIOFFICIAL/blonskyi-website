@@ -3,7 +3,7 @@
 
   const repoName = "blonskyi-website";
   const pathParts = window.location.pathname.split("/").filter(Boolean);
-  const basePath = pathParts[0] === repoName ? \`/\${repoName}/\` : "/";
+  const basePath = pathParts[0] === repoName ? `/${repoName}/` : "/";
 
   const getPath = (object, path) => {
     if (!path) return undefined;
@@ -18,7 +18,7 @@
 
   const loadYaml = async (path) => {
     const response = await fetch(resolveAsset(path), { cache: "no-store" });
-    if (!response.ok) throw new Error(\`Не вдалося завантажити \${path}: \${response.status}\`);
+    if (!response.ok) throw new Error(`Не вдалося завантажити ${path}: ${response.status}`);
     if (typeof window.jsyaml === "undefined") throw new Error("YAML-бібліотеку не завантажено");
     return window.jsyaml.load(await response.text()) || {};
   };
@@ -177,9 +177,18 @@
     const useCustom = design.custom_colors_enabled === true || design.palette === "custom";
     const colors = useCustom ? (design.colors || {}) : selected;
 
+    const variableNames = {
+      background: "--site-bg",
+      surface: "--site-surface",
+      text: "--site-text",
+      accent: "--site-accent",
+      light_background: "--site-light-bg",
+      light_text: "--site-light-text",
+      muted: "--site-muted"
+    };
     Object.entries(palettes.midnight).forEach(([key, fallback]) => {
       root.style.setProperty(
-        \`--site-\${key.replaceAll("_", "-")}\`,
+        variableNames[key],
         safeColor(colors[key], fallback)
       );
     });
@@ -197,7 +206,7 @@
   const setSectionVisibility = (design) => {
     const settings = design.sections || {};
     sectionKeys.slice(0, 10).forEach((key) => {
-      const section = document.querySelector(\`main > [data-section="\${key}"]\`);
+      const section = document.querySelector(`main > [data-section="${key}"]`);
       if (section) {
         const visible = settings[key] !== false;
         section.hidden = !visible;
@@ -222,7 +231,7 @@
 
     if (main) {
       order.forEach((key) => {
-        const section = main.querySelector(\`:scope > [data-section="\${key}"]\`);
+        const section = main.querySelector(`:scope > [data-section="${key}"]`);
         if (section) main.appendChild(section);
       });
     }
@@ -230,8 +239,8 @@
     let visibleNumber = 0;
     order.forEach((key) => {
       if (key === "hero") return;
-      const section = document.querySelector(\`main > [data-section="\${key}"]\`);
-      const label = document.querySelector(\`[data-section-number="\${key}"]\`);
+      const section = document.querySelector(`main > [data-section="${key}"]`);
+      const label = document.querySelector(`[data-section-number="${key}"]`);
       if (!section || section.hidden || !label) return;
       visibleNumber += 1;
       label.textContent = label.textContent.replace(/^\d{2}/, String(visibleNumber).padStart(2, "0"));
@@ -427,8 +436,8 @@
       const textWidth = ["narrow", "standard", "wide"].includes(typography.text_width)
         ? typography.text_width : "standard";
 
-      root.style.setProperty("--site-body-font", \`"\${bodyFont}", sans-serif\`);
-      root.style.setProperty("--site-display-font", \`"\${displayFont}", serif\`);
+      root.style.setProperty("--site-body-font", `"${bodyFont}", sans-serif`);
+      root.style.setProperty("--site-display-font", `"${displayFont}", serif`);
       root.style.setProperty("--site-base-size", baseSize);
       root.dataset.headingScale = headingScale;
       root.dataset.textWidth = textWidth;
