@@ -126,3 +126,119 @@ content:
           - { name: gallery2, label: "Галерея — фото 2", type: image }
           - { name: gallery3, label: "Галерея — фото 3", type: image }
           - { name: gallery4, label: "Галерея — фото 4", type: image }
+
+  - name: design
+    label: "Оформлення та структура сайту"
+    type: file
+    path: content/design.yml
+    format: yaml
+    fields:
+      - name: colors
+        label: "Кольорова палітра"
+        type: object
+        fields:
+          - name: background
+            label: "Основний темний фон"
+            type: string
+            pattern: '^#[0-9A-Fa-f]{6}$'
+            description: "HEX-код кольору, наприклад #101722"
+          - name: surface
+            label: "Фон акцентних блоків"
+            type: string
+            pattern: '^#[0-9A-Fa-f]{6}$'
+          - name: text
+            label: "Основний світлий текст"
+            type: string
+            pattern: '^#[0-9A-Fa-f]{6}$'
+          - name: accent
+            label: "Акцентний колір"
+            type: string
+            pattern: '^#[0-9A-Fa-f]{6}$'
+          - name: light_background
+            label: "Світлий фон секцій"
+            type: string
+            pattern: '^#[0-9A-Fa-f]{6}$'
+          - name: light_text
+            label: "Текст на світлих секціях"
+            type: string
+            pattern: '^#[0-9A-Fa-f]{6}$'
+          - name: muted
+            label: "Другорядний текст"
+            type: string
+            pattern: '^#[0-9A-Fa-f]{6}$'
+      - name: typography
+        label: "Шрифти та розміри"
+        type: object
+        fields:
+          - name: body_font
+            label: "Основний шрифт"
+            type: select
+            options:
+              values:
+                - DM Sans
+                - Inter
+                - Manrope
+                - Montserrat
+                - Roboto
+                - Lato
+          - name: display_font
+            label: "Акцентний шрифт заголовків"
+            type: select
+            options:
+              values:
+                - Playfair Display
+                - Cormorant Garamond
+                - Lora
+                - Merriweather
+          - name: base_size
+            label: "Базовий розмір тексту"
+            type: select
+            options:
+              values:
+                - "15px"
+                - "16px"
+                - "17px"
+                - "18px"
+          - name: heading_scale
+            label: "Масштаб заголовків"
+            type: select
+            options:
+              values:
+                - compact
+                - normal
+                - large
+      - name: sections
+        label: "Видимість секцій та анімації"
+        type: object
+        fields:
+          - { name: hero, label: "Головний екран", type: boolean }
+          - { name: story, label: "Знайомство", type: boolean }
+          - { name: context, label: "Контекст", type: boolean }
+          - { name: music, label: "Музика", type: boolean }
+          - { name: release_story, label: "Історія релізу", type: boolean }
+          - { name: journey, label: "Шлях", type: boolean }
+          - { name: gallery, label: "Галерея", type: boolean }
+          - { name: press, label: "Публікації в медіа", type: boolean }
+          - { name: next, label: "Наступний розділ", type: boolean }
+          - { name: connect, label: "Контакти", type: boolean }
+          - { name: motion_enabled, label: "Увімкнути анімації", type: boolean }
+      - name: section_order
+        label: "Порядок секцій (перетягуй елементи)"
+        type: select
+        list: true
+        options:
+          values:
+            - { name: hero, label: "Головний екран" }
+            - { name: story, label: "Знайомство" }
+            - { name: context, label: "Контекст" }
+            - { name: music, label: "Музика" }
+            - { name: release_story, label: "Історія релізу" }
+            - { name: journey, label: "Шлях" }
+            - { name: gallery, label: "Галерея" }
+            - { name: press, label: "Публікації в медіа" }
+            - { name: next, label: "Наступний розділ" }
+            - { name: connect, label: "Контакти" }
+
+settings:
+  content:
+    merge: true
