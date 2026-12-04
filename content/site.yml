@@ -1,2 +1,79 @@
-hero_title: BLONSKYI — ІСТОРІЯ ТРИВАЄ.
-hero_subtitle: Музика, досвід, моменти та шлях, який ще тільки набуває форми.
+site:
+  title: "BLONSKYI — історія триває"
+  description: "BLONSKYI — український незалежний артист. Музика, історія, творчість і шлях, який продовжується."
+hero:
+  eyebrow: "УКРАЇНСЬКИЙ НЕЗАЛЕЖНИЙ АРТИСТ"
+  title: "ІСТОРІЯ"
+  title_line2: "ТРИВАЄ."
+  subtitle: "Музика, досвід, моменти та шлях,\nякий ще тільки набуває форми."
+  primary_label: "Слухати музику ↗"
+  primary_url: "#music"
+  secondary_label: "Знайомство зі мною ↓"
+  secondary_url: "#story"
+  bottom_left: "НЕ ПЕРСОНА. ЛЮДИНА."
+  bottom_right: "UA · незалежний проєкт"
+story:
+  heading: "За музикою<br>стоїть <em>людина.</em>"
+  paragraph1: "Я завжди хотів не просто працювати, а створювати. Пробувати, запускати, придумувати, брати на себе відповідальність і бачити, як ідеї перетворюються на щось реальне."
+  paragraph2: "BLONSKYI — це не вигаданий образ.\nЦе частина мого життя, досвіду, думок і творчості.\nІ ця історія не має готового фіналу."
+context:
+  heading: "Не все починається<br>з музики."
+  paragraph1: "У моєму житті були робота, бізнес, управління, маркетинг, творчі проєкти й рішення, які не завжди приводили туди, куди очікував.\nАле кожен етап залишив свій слід."
+  paragraph2: "З часом творчість стала не просто інтересом, а способом говорити про те, що важко пояснити звичайними словами."
+music:
+  heading: "Звук моїх<br><em>моментів.</em>"
+  intro: "Мелодійний поп-реп, емоційність і історії, у яких кожен може знайти щось своє."
+  release_kicker: "ПЕРШИЙ РЕЛІЗ"
+  release_title: "«Після Опівночі»"
+  release_description: "Пісня про миті, які з часом стають найдорожчими спогадами.\nПро моменти, що залишаються з нами навіть тоді, коли все змінюється."
+release_story:
+  heading: "Після<br><em>Опівночі.</em>"
+  paragraph1: "Ідея цієї пісні з’явилася у звичайній миті — дорогою, у думках, які раптом склалися в напрямок.\nЗ того моменту почався процес: від першого відчуття до музики, яка зрештою стала релізом."
+  paragraph2: "Я не хочу пояснювати слухачеві, що саме він має відчути.\nМені цікавіше, якщо ця пісня стане частиною його власної історії."
+  step1_title: "Імпульс"
+  step1_text: "Мить, яка дала початок ідеї."
+  step2_title: "Робота"
+  step2_text: "Пошук звучання, слова й деталей."
+  step3_title: "Реліз"
+  step3_text: "Пісня виходить за межі моєї історії."
+  step4_title: "Слухач"
+  step4_text: "І тепер у неї є інші спогади."
+journey:
+  heading: "Інший ритм.<br><em>Та той самий напрям.</em>"
+  paragraph1: "Сьогодні моє життя має інший ритм.\nЯ служу Україні — це моя реальність і відповідальність. Водночас творчість залишається частиною мене."
+  paragraph2: "Я не намагаюся робити вигляд, що все просто.\nЯ просто продовжую, коли знаходиться можливість."
+gallery:
+  heading: "Те, що не завжди<br>можна <em>сказати.</em>"
+press:
+  heading: "Історія виходить<br><em>за межі.</em>"
+  article1_source: "LOVE UKRAINE RADIO"
+  article1_title: "BLONSKYI презентував «Після Опівночі» — пісню про миті, які з часом стають найдорожчими спогадами"
+  article1_url: "https://loveukraineradio.online/blonskyi-prezentuvav-pislya-opivnochi-pisnyu-pro-myti-yaki-z-chasom-stayut-naydorozhchymy-spohadamy"
+  article2_source: "MUSIC CLUB UKRAINE · 26.11.2026"
+  article2_title: "Ночі, які назавжди залишаються у спогадах: BLONSKYI представив трек «Після Опівночі»"
+  article2_url: "https://www.musicclubukraine.online/2026/11/26/nochiyaki-zavzhdy-zalyshayutsya-u-spohadakh-blonskyi-predstaviv-trek-pislya-opivnochi/"
+next:
+  heading: "Що буде далі —<br>ще <em>формується.</em>"
+  text: "Нові пісні.\nНові досвіди.\nНові історії.\nНе хочу обіцяти наперед — хочу, щоб наступний крок був справжнім."
+connect:
+  heading: "Історія триває.<br><em>Будь її частиною.</em>"
+  text: "Якщо тобі близька моя музика, творчість або сам шлях — буду радий, якщо залишишся поруч."
+links:
+  spotify: "https://open.spotify.com/track/516UERYZzHMEdBIr4Siwjg?si=40e91fc426464c60"
+  youtube_music: "https://music.youtube.com/watch?v=VjF1asfd-to&si=S01mKmSnaTNQVQAW"
+  apple_music: "https://music.apple.com/ua/artist/blonskyi/6817317291?l=uk"
+  instagram: "https://www.instagram.com/blonskyiii/"
+  tiktok: "https://www.tiktok.com/@blonskyii"
+  youtube: "https://www.youtube.com/@BLONSKYI"
+  telegram: "https://t.me/blonskyi_official"
+  donatello: "https://donatello.to/PAVLOBLONSKYI?g=pidtrimati-artista-blonskyi"
+  email: "mailto:blonskyipavlo@gmail.com"
+images:
+  hero: ""
+  story: ""
+  cover: ""
+  journey: ""
+  gallery1: ""
+  gallery2: ""
+  gallery3: ""
+  gallery4: ""
