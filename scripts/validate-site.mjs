@@ -4,7 +4,7 @@ const html = readFileSync("index.html", "utf8");
 const js = readFileSync("assets/js/main.js", "utf8");
 const css = readFileSync("assets/css/style.css", "utf8");
 
-const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+const ids = [...html.matchAll(/id=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 if (duplicates.length) throw new Error("Duplicate HTML IDs: " + [...new Set(duplicates)].join(", "));
 
