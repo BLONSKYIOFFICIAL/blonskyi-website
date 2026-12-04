@@ -161,3 +161,32 @@ html[data-motion="off"] *::after {
   font-weight: 700;
 }
 .skip-link:focus { top: 12px; }
+
+
+/* Theme tokens applied across the remaining visual elements */
+.site-header { border-bottom-color: color-mix(in srgb, var(--site-text) 10%, transparent); }
+.platform-links a { border-bottom-color: var(--site-muted); }
+.press-list a,
+.press-list a:last-child {
+  border-color: color-mix(in srgb, var(--site-light-text) 20%, transparent);
+}
+.social-links,
+.social-links a {
+  border-color: color-mix(in srgb, var(--site-text) 25%, transparent);
+}
+footer { color: var(--site-accent); }
+.image-placeholder {
+  background: linear-gradient(145deg, var(--site-surface), var(--site-bg) 55%, var(--site-accent));
+  color: var(--site-accent);
+}
+.cover-placeholder {
+  background: linear-gradient(135deg, var(--site-surface), var(--site-bg) 65%, var(--site-accent));
+}
+.gallery-item .image-placeholder {
+  background: linear-gradient(140deg, var(--site-surface), var(--site-bg));
+}
+.cover-inner {
+  border-color: color-mix(in srgb, var(--site-text) 40%, transparent);
+  color: var(--site-text);
+}
+.image-caption { color: var(--site-text); }
