@@ -190,8 +190,8 @@
   const allowedSizes = ["14px", "15px", "16px", "17px", "18px", "20px"];
   const headingScales = ["compact", "balanced", "editorial", "large"];
   const sectionKeys = [
-    "hero", "story", "context", "music", "release_story", "journey",
-    "gallery", "press", "next", "connect", "concerts", "tours_ukraine",
+    "hero", "story", "context", "music", "youtube_video", "release_story", "journey",
+    "gallery", "instagram", "press", "next", "connect", "concerts", "tours_ukraine",
     "tours_europe", "advertising", "collaborations"
   ];
   const futureModuleKeys = [
@@ -234,7 +234,7 @@
 
   const setSectionVisibility = (design) => {
     const settings = design.sections || {};
-    sectionKeys.slice(0, 10).forEach((key) => {
+    sectionKeys.filter((key) => !futureModuleKeys.includes(key)).forEach((key) => {
       const section = document.querySelector(`main > [data-section="${key}"]`);
       if (section) {
         const visible = settings[key] !== false;
