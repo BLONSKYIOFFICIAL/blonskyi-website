@@ -120,13 +120,125 @@ content:
         type: object
         fields:
           - { name: hero, label: "Головне фото / портрет", type: image }
+          - name: hero_position
+            label: "Кадрування — головне фото / портрет"
+            type: object
+            fields:
+              - name: x
+                label: "Горизонтальне положення (0 — ліворуч, 50 — центр, 100 — праворуч)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
+              - name: y
+                label: "Вертикальне положення (0 — верх, 50 — центр, 100 — низ)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
           - { name: story, label: "Фото для розділу знайомства", type: image }
+          - name: story_position
+            label: "Кадрування — фото для розділу знайомства"
+            type: object
+            fields:
+              - name: x
+                label: "Горизонтальне положення (0 — ліворуч, 50 — центр, 100 — праворуч)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
+              - name: y
+                label: "Вертикальне положення (0 — верх, 50 — центр, 100 — низ)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
           - { name: cover, label: "Обкладинка релізу", type: image }
+          - name: cover_position
+            label: "Кадрування — обкладинка релізу"
+            type: object
+            fields:
+              - name: x
+                label: "Горизонтальне положення (0 — ліворуч, 50 — центр, 100 — праворуч)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
+              - name: y
+                label: "Вертикальне положення (0 — верх, 50 — центр, 100 — низ)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
           - { name: journey, label: "Фото для розділу сьогодення", type: image }
+          - name: journey_position
+            label: "Кадрування — фото для розділу сьогодення"
+            type: object
+            fields:
+              - name: x
+                label: "Горизонтальне положення (0 — ліворуч, 50 — центр, 100 — праворуч)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
+              - name: y
+                label: "Вертикальне положення (0 — верх, 50 — центр, 100 — низ)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
           - { name: gallery1, label: "Галерея — фото 1", type: image }
+          - name: gallery1_position
+            label: "Кадрування — галерея — фото 1"
+            type: object
+            fields:
+              - name: x
+                label: "Горизонтальне положення (0 — ліворуч, 50 — центр, 100 — праворуч)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
+              - name: y
+                label: "Вертикальне положення (0 — верх, 50 — центр, 100 — низ)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
           - { name: gallery2, label: "Галерея — фото 2", type: image }
+          - name: gallery2_position
+            label: "Кадрування — галерея — фото 2"
+            type: object
+            fields:
+              - name: x
+                label: "Горизонтальне положення (0 — ліворуч, 50 — центр, 100 — праворуч)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
+              - name: y
+                label: "Вертикальне положення (0 — верх, 50 — центр, 100 — низ)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
           - { name: gallery3, label: "Галерея — фото 3", type: image }
+          - name: gallery3_position
+            label: "Кадрування — галерея — фото 3"
+            type: object
+            fields:
+              - name: x
+                label: "Горизонтальне положення (0 — ліворуч, 50 — центр, 100 — праворуч)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
+              - name: y
+                label: "Вертикальне положення (0 — верх, 50 — центр, 100 — низ)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
           - { name: gallery4, label: "Галерея — фото 4", type: image }
+          - name: gallery4_position
+            label: "Кадрування — галерея — фото 4"
+            type: object
+            fields:
+              - name: x
+                label: "Горизонтальне положення (0 — ліворуч, 50 — центр, 100 — праворуч)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
+              - name: y
+                label: "Вертикальне положення (0 — верх, 50 — центр, 100 — низ)"
+                type: number
+                default: 50
+                options: { min: 0, max: 100 }
           - { name: social_preview, label: "Зображення для прев’ю в соцмережах", type: image }
 
   - name: design
