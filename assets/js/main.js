@@ -16,12 +16,50 @@
     return basePath + path.replace(/^\/+/, "");
   };
 
+  const cmsSourceSnapshots = new Map();
+
   const loadYaml = async (path) => {
     const response = await fetch(resolveAsset(path), { cache: "no-store" });
     if (!response.ok) throw new Error(`Не вдалося завантажити ${path}: ${response.status}`);
+    const source = await response.text();
+    cmsSourceSnapshots.set(path, source);
     if (typeof window.jsyaml === "undefined") throw new Error("YAML-бібліотеку не завантажено");
-    return window.jsyaml.load(await response.text()) || {};
+    return window.jsyaml.load(source) || {};
   };
+
+  // Pages CMS writes directly to GitHub. GitHub Pages deploys each commit;
+  // this watcher also refreshes already-open visitor tabs after deployment.
+  function watchCmsUpdates() {
+    const files = ["content/site.yml", "content/design.yml", "content/future.yml"];
+    let checking = false;
+    let reloading = false;
+
+    window.setInterval(async () => {
+      if (checking || reloading || document.visibilityState !== "visible") return;
+      checking = true;
+      try {
+        const latest = await Promise.all(files.map(async (path) => {
+          const url = `${resolveAsset(path)}?cms_check=${Date.now()}`;
+          const response = await fetch(url, { cache: "no-store" });
+          if (!response.ok) throw new Error(`CMS update check failed: ${path} (${response.status})`);
+          return response.text();
+        }));
+
+        const changed = files.some((path, index) =>
+          cmsSourceSnapshots.has(path) && cmsSourceSnapshots.get(path) !== latest[index]
+        );
+
+        if (changed) {
+          reloading = true;
+          window.location.reload();
+        }
+      } catch (error) {
+        console.warn("BLONSKYI CMS — не вдалося перевірити оновлення:", error);
+      } finally {
+        checking = false;
+      }
+    }, 20000);
+  }
 
   const setMeta = (selector, attribute, value) => {
     if (value) document.querySelector(selector)?.setAttribute(attribute, value);
@@ -598,6 +636,7 @@
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  loadSiteContent();
-  loadDesignSettings();
+  Promise.all([loadSiteContent(), loadDesignSettings()]).then(() => {
+    watchCmsUpdates();
+  });
 })();
