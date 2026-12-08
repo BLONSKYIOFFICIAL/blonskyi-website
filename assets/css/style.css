@@ -778,3 +778,159 @@ a:focus-visible,button:focus-visible{outline:3px solid #91bfff;outline-offset:4p
 
 #press > h2{max-width:1000px;font-size:clamp(2.7rem,6vw,5.7rem);line-height:1;letter-spacing:-.06em;text-wrap:balance;margin:0 0 38px}
 @media(max-width:620px){#press > h2{font-size:clamp(2.35rem,11.5vw,3.8rem);line-height:1.04;margin-bottom:30px}}
+
+
+/* Final responsive polish — release CTA and social cards */
+.section-light .release-info .button-dark,
+.section-light .release-info a.button-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 13px 22px;
+  background: var(--site-bg, #101722);
+  color: var(--site-light-bg, #f3f0eb) !important;
+  border: 1px solid var(--site-bg, #101722);
+  border-radius: 999px;
+  line-height: 1.2;
+  font-weight: 650;
+  text-align: center;
+  white-space: normal;
+}
+.section-light .release-info .button-dark:hover {
+  background: var(--site-surface, #25364f);
+  color: var(--site-text, #f3f0eb) !important;
+  border-color: var(--site-surface, #25364f);
+}
+
+/* Override the legacy generic .social-links a rule: cards need their own
+   complete border, internal spacing and left-aligned icon/copy group. */
+.connect .social-links {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(34px, 4vw, 58px);
+  border: 0;
+}
+.connect .social-links > a.social-card {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  min-width: 0;
+  min-height: 112px;
+  padding: 22px;
+  border: 1px solid color-mix(in srgb, var(--site-text) 24%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--site-text) 4%, transparent);
+  color: var(--site-text);
+  font-size: 1rem;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow: hidden;
+}
+.connect .social-links > a.social-card:hover {
+  border-color: color-mix(in srgb, var(--site-accent) 78%, transparent);
+  background: color-mix(in srgb, var(--site-accent) 10%, transparent);
+}
+.connect .social-card .social-icon {
+  box-sizing: border-box;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--site-text) 30%, transparent);
+  border-radius: 13px;
+}
+.connect .social-card .social-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.connect .social-card .social-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.connect .social-card .social-copy strong {
+  display: block;
+  font-size: clamp(.98rem, 1.05vw, 1.1rem);
+}
+.connect .social-card .social-copy small {
+  display: block;
+  margin-top: 3px;
+  font-size: .84rem;
+}
+.connect .social-card .social-arrow {
+  flex: 0 0 auto;
+  margin: 0 0 auto auto;
+  padding-left: 8px;
+  font-size: 1.25rem;
+}
+
+/* Desktop and laptop: controlled reading width and consistent grids. */
+@media (min-width: 1200px) {
+  .site-header { padding-inline: max(5vw, calc((100vw - 1440px) / 2)); }
+  .hero, .section-light, .after-midnight, .visual-world, .connect,
+  .next-chapter, .future-section, .youtube-feature, .instagram-section {
+    padding-left: max(5vw, calc((100vw - 1440px) / 2));
+    padding-right: max(5vw, calc((100vw - 1440px) / 2));
+  }
+  .release-card { max-width: 1240px; }
+  .connect .social-links { gap: 18px; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .site-header { padding: 16px 4vw; }
+  .main-nav { gap: clamp(12px, 1.8vw, 22px); }
+  .hero { gap: 4vw; padding-inline: 4vw; }
+  .hero-image { min-height: 500px; height: 68vh; }
+  .section-light, .after-midnight, .visual-world, .connect,
+  .next-chapter, .future-section, .youtube-feature, .instagram-section {
+    padding-left: 4vw;
+    padding-right: 4vw;
+  }
+  .release-card { gap: 4vw; }
+  .connect .social-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Mobile: one-column reading flow, larger tap targets and no cramped nav. */
+@media (max-width: 767px) {
+  html { scroll-padding-top: 76px; }
+  .site-header { min-height: 66px; padding: 12px 20px; }
+  .wordmark { font-size: 1.05rem; }
+  .main-nav { gap: 17px; }
+  .hero { gap: 28px; }
+  .hero-image { width: 100%; }
+  .release-card { grid-template-columns: minmax(0, 1fr); }
+  .release-info .button-dark { width: auto; max-width: 100%; }
+  .connect .social-links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 34px;
+  }
+  .connect .social-links > a.social-card {
+    min-height: 88px;
+    padding: 17px 18px;
+    gap: 14px;
+    border-radius: 11px;
+  }
+  .connect .social-card .social-icon {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+  }
+  .connect .social-card .social-copy strong { font-size: 1rem; }
+  .connect .social-card .social-copy small { font-size: .82rem; }
+}
+@media (max-width: 420px) {
+  .connect .social-links > a.social-card {
+    min-height: 82px;
+    padding: 15px;
+    gap: 12px;
+  }
+  .connect .social-card .social-arrow { font-size: 1.1rem; }
+  .section-light .release-info .button-dark {
+    min-height: 46px;
+    padding: 12px 18px;
+    font-size: .88rem;
+  }
+}
