@@ -525,19 +525,32 @@
   const nav = document.querySelector(".main-nav");
 
   if (toggle && nav) {
+    const setMenuOpen = (open) => {
+      nav.classList.toggle("open", open);
+      document.body.classList.toggle("menu-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
+      toggle.textContent = open ? "×" : "☰";
+    };
+
     toggle.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(isOpen));
-      toggle.textContent = isOpen ? "✕" : "☰";
+      setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
     });
 
     nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.textContent = "☰";
-      });
+      link.addEventListener("click", () => setMenuOpen(false));
     });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1100 && nav.classList.contains("open")) setMenuOpen(false);
+    }, { passive: true });
   }
 
   const year = document.getElementById("year");
