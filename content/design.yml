@@ -1,4 +1,4 @@
-palette: monochrome
+palette: electric
 custom_colors_enabled: true
 colors:
   background: "#101722"
@@ -48,8 +48,4 @@ section_order:
   - press
   - next
   - connect
-  - concerts
-  - tours_ukraine
-  - tours_europe
   - advertising
-  - collaborations
