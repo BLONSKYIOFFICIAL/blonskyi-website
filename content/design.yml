@@ -1,5 +1,5 @@
 palette: forest
-custom_colors_enabled: true
+custom_colors_enabled: false
 colors:
   background: "#101722"
   surface: "#25364f"
