@@ -1,5 +1,5 @@
 palette: warm
-custom_colors_enabled: false
+custom_colors_enabled: true
 colors:
   background: "#101722"
   surface: "#25364f"
@@ -11,8 +11,8 @@ colors:
 typography:
   body_font: DM Sans
   display_font: Playfair Display
-  base_size: 16px
-  heading_scale: balanced
+  base_size: 17px
+  heading_scale: editorial
   text_width: standard
 sections:
   hero: true
