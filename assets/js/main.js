@@ -525,7 +525,29 @@
   const nav = document.querySelector(".main-nav");
 
   if (toggle && nav) {
+    let savedScrollY = 0;
+    let isMenuOpen = false;
+
     const setMenuOpen = (open) => {
+      if (open === isMenuOpen) return;
+      isMenuOpen = open;
+
+      if (open) {
+        savedScrollY = window.scrollY || window.pageYOffset || 0;
+        document.body.style.position = "fixed";
+        document.body.style.top = `-${savedScrollY}px`;
+        document.body.style.left = "0";
+        document.body.style.right = "0";
+        document.body.style.width = "100%";
+      } else {
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.left = "";
+        document.body.style.right = "";
+        document.body.style.width = "";
+        window.scrollTo(0, savedScrollY);
+      }
+
       nav.classList.toggle("open", open);
       document.body.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", String(open));
@@ -542,14 +564,14 @@
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && nav.classList.contains("open")) {
+      if (event.key === "Escape" && isMenuOpen) {
         setMenuOpen(false);
         toggle.focus();
       }
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 1100 && nav.classList.contains("open")) setMenuOpen(false);
+      if (window.innerWidth > 1100 && isMenuOpen) setMenuOpen(false);
     }, { passive: true });
   }
 
