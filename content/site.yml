@@ -1,5 +1,5 @@
 site:
-  title: BLONSKYI — історія триває
+  title: "BLONSKYI — нова історія... "
   description: >-
     BLONSKYI — український незалежний артист. Музика, історія, творчість і шлях,
     який продовжується.
@@ -9,7 +9,7 @@ hero:
   title_line2: ТРИВАЄ
   subtitle: |-
     Музика, досвід, моменти та шлях,
-    який ще тільки набуває форми.
+    який ще тільки набуває форми
   primary_label: Слухати музику ↗
   primary_url: "#music"
   secondary_label: Знайомство зі мною ↓
@@ -20,8 +20,8 @@ story:
   heading: За музикою<br>стоїть <em>людина.</em>
   paragraph1: >-
     Я завжди хотів не просто працювати, а створювати. Пробувати, запускати,
-    придумувати, брати на себе відповідальність і бачити, як ідеї перетворюються
-    на щось реальне.
+    креативити, придумувати, брати на себе відповідальність і бачити, як ідеї
+    перетворюються на щось реальне. І те, що має сенс для мене.
   paragraph2: |-
     BLONSKYI — це не вигаданий образ.
     Це частина мого життя, досвіду, думок і творчості.
@@ -73,7 +73,7 @@ journey:
     Я служу Україні — це моя реальність і відповідальність. Водночас творчість
     залишається частиною мене.
   paragraph2: |-
-    Я не намагаюся робити вигляд, що все просто.
+    Я не намагаюся робити вигляд, що все просто чи ідеально.
     Я просто продовжую, коли знаходиться можливість.
 gallery:
   heading: Те, що не завжди<br>можна <em>сказати.</em>
@@ -106,7 +106,7 @@ links:
   youtube_music: https://music.youtube.com/watch?v=VjF1asfd-to&si=S01mKmSnaTNQVQAW
   apple_music: https://music.apple.com/ua/artist/blonskyi/6817317291?l=uk
   instagram: https://www.instagram.com/blonskyiii/
-  instagram_feed_id: "VYLZgBpq8MGpH3E5BGtF"
+  instagram_feed_id: VYLZgBpq8MGpH3E5BGtF
   tiktok: https://www.tiktok.com/@blonskyii
   youtube: https://www.youtube.com/@BLONSKYI
   telegram: https://t.me/blonskyi_official
