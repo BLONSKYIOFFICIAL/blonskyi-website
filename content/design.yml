@@ -1,4 +1,4 @@
-palette: warm
+palette: monochrome
 custom_colors_enabled: true
 colors:
   background: "#101722"
@@ -31,8 +31,8 @@ sections:
   footer: true
 motion:
   enabled: true
-  style: rise
-  speed: normal
+  style: fade
+  speed: slow
   hover_effects: true
   respect_reduced_motion: true
 section_order:
