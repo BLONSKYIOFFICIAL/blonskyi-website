@@ -1,12 +1,12 @@
 site:
-  title: BLONSKYI — нова історія....
+  title: "BLONSKYI — нова історія.... "
   description: >-
     BLONSKYI — український незалежний артист. Музика, історія, творчість і шлях,
     який продовжується.
 hero:
   eyebrow: УКРАЇНСЬКИЙ НЕЗАЛЕЖНИЙ АРТИСТ
-  title: ІСТОРІЯ
-  title_line2: ТРИВАЄ
+  title: НОВА
+  title_line2: ІСТОРІЯ...
   subtitle: |-
     Музика, досвід, моменти та шлях,
     який ще тільки набуває форми
@@ -121,4 +121,4 @@ images:
   gallery2: /assets/uploads/IMG_2151.jpeg
   gallery3: /assets/uploads/IMG_1977.jpeg
   gallery4: /assets/uploads/IMG_1948.jpeg
-  social_preview: ""
+  social_preview: /assets/uploads/IMG_1970.jpeg
