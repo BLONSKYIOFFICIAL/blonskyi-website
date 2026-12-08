@@ -113,6 +113,14 @@ links:
   donatello: https://donatello.to/PAVLOBLONSKYI?g=pidtrimati-artista-blonskyi
   email: mailto:blonskyipavlo@gmail.com
 images:
+  hero_position: { x: 50, y: 50 }
+  story_position: { x: 50, y: 50 }
+  cover_position: { x: 50, y: 50 }
+  journey_position: { x: 50, y: 50 }
+  gallery1_position: { x: 50, y: 50 }
+  gallery2_position: { x: 50, y: 50 }
+  gallery3_position: { x: 50, y: 50 }
+  gallery4_position: { x: 50, y: 50 }
   hero: /assets/uploads/B1493CE0-1C21-468E-84EA-EC3A66164455.png
   story: /assets/uploads/IMG_2785.jpeg
   cover: /assets/uploads/BLONSKYI_Website_Hero_2560x1440.jpg
