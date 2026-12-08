@@ -527,6 +527,22 @@
   if (toggle && nav) {
     let savedScrollY = 0;
     let isMenuOpen = false;
+    const navPlaceholder = document.createComment("BLONSKYI navigation position");
+    nav.parentNode.insertBefore(navPlaceholder, nav);
+
+    const syncNavigationPlacement = () => {
+      const useDrawer = window.matchMedia("(max-width: 1100px)").matches;
+      if (useDrawer) {
+        if (nav.parentNode !== document.body) document.body.appendChild(nav);
+        nav.classList.add("mobile-nav-drawer");
+      } else {
+        if (isMenuOpen) setMenuOpen(false);
+        nav.classList.remove("mobile-nav-drawer", "open");
+        if (nav.parentNode !== navPlaceholder.parentNode) {
+          navPlaceholder.parentNode.insertBefore(nav, navPlaceholder);
+        }
+      }
+    };
 
     const setMenuOpen = (open) => {
       if (open === isMenuOpen) return;
@@ -553,7 +569,14 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
       toggle.textContent = open ? "×" : "☰";
+      if (open) {
+        nav.querySelector("a:not([hidden])")?.focus({ preventScroll: true });
+      } else if (document.activeElement !== toggle) {
+        toggle.focus({ preventScroll: true });
+      }
     };
+
+    syncNavigationPlacement();
 
     toggle.addEventListener("click", () => {
       setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
@@ -566,13 +589,10 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && isMenuOpen) {
         setMenuOpen(false);
-        toggle.focus();
       }
     });
 
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 1100 && isMenuOpen) setMenuOpen(false);
-    }, { passive: true });
+    window.addEventListener("resize", syncNavigationPlacement, { passive: true });
   }
 
   const year = document.getElementById("year");
