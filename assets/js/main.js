@@ -137,6 +137,10 @@
           console.error("Не вдалося завантажити зображення:", element.src);
         };
 
+        const position = getPath(data, element.dataset.cmsImagePosition);
+        const positionX = Number.isFinite(Number(position?.x)) ? Math.min(100, Math.max(0, Number(position.x))) : 50;
+        const positionY = Number.isFinite(Number(position?.y)) ? Math.min(100, Math.max(0, Number(position.y))) : 50;
+        element.style.objectPosition = `${positionX}% ${positionY}%`;
         element.src = resolveAsset(value);
       });
 
