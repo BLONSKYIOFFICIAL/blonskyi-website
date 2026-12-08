@@ -1,9 +1,9 @@
 features:
-  concerts: true
-  tours_ukraine: true
-  tours_europe: true
-  advertising: true
-  collaborations: true
+  concerts: false
+  tours_ukraine: false
+  tours_europe: false
+  advertising: false
+  collaborations: false
 concerts:
   heading: Концерти та зустрічі
   intro: Інформація про майбутні виступи BLONSKYI.
