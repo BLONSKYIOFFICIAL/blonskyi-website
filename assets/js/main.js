@@ -61,6 +61,20 @@
     }, 20000);
   }
 
+  // Resolve static brand assets against the active GitHub Pages/custom-domain root.
+  // This avoids relative-path failures on both the custom domain and project Pages URL.
+  document.querySelectorAll("[data-site-asset]").forEach((element) => {
+    const assetPath = element.dataset.siteAsset;
+    if (!assetPath) return;
+    element.addEventListener("error", () => {
+      console.error("BLONSKYI: не вдалося завантажити брендове зображення:", element.src);
+      element.hidden = true;
+      const fallback = element.parentElement?.querySelector(".footer-logo-fallback");
+      if (fallback) fallback.hidden = false;
+    }, { once: true });
+    element.src = resolveAsset(assetPath) + "?v=20261209-logo-scroll-fix";
+  });
+
   const setMeta = (selector, attribute, value) => {
     if (value) document.querySelector(selector)?.setAttribute(attribute, value);
   };

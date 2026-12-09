@@ -1547,3 +1547,25 @@ a:focus-visible,button:focus-visible{outline:3px solid #91bfff;outline-offset:4p
   .site-header .wordmark-mark { width: 34px; height: 34px; border-radius: 8px; }
   .footer-logo-lockup { width: 104px; }
 }
+
+
+/* Brand image fallback: keep the footer lockup intentional if an image request ever fails. */
+.footer-logo-fallback {
+  display: inline-flex;
+  min-height: 42px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #102b4b;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  line-height: 1.05;
+}
+.footer-logo-fallback[hidden] { display: none; }
+.footer-logo-fallback small {
+  margin-top: 4px;
+  font-size: .58rem;
+  font-weight: 500;
+  letter-spacing: .34em;
+}
