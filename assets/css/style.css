@@ -1499,3 +1499,51 @@ a:focus-visible,button:focus-visible{outline:3px solid #91bfff;outline-offset:4p
 @media (prefers-reduced-motion: reduce) {
   body > .mobile-nav-drawer { transition: none !important; }
 }
+
+
+/* BLONSKYI MUSIC brand identity — compact header mark and full footer lockup. */
+.site-header .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.site-header .wordmark-mark {
+  display: block;
+  width: 38px;
+  height: 38px;
+  padding: 2px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 9px;
+  box-shadow: 0 0 16px rgba(0,145,255,.16);
+}
+.site-header .wordmark-text { display: inline-block; }
+.footer-logo-lockup {
+  display: inline-flex;
+  width: 112px;
+  max-width: 42vw;
+  padding: 5px;
+  margin: 0 0 8px;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 11px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.14);
+}
+.footer-logo-lockup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 1100px) {
+  .site-header .wordmark-mark { width: 36px; height: 36px; }
+}
+@media (max-width: 620px) {
+  .site-header .wordmark { gap: 8px; }
+  .site-header .wordmark-mark { width: 34px; height: 34px; border-radius: 8px; }
+  .footer-logo-lockup { width: 104px; }
+}
