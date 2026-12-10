@@ -185,21 +185,8 @@
         setMeta('meta[name="twitter:card"]', "content", "summary");
       }
 
-      const structuredDataElement = document.getElementById("artist-structured-data");
-      if (structuredDataElement) {
-        try {
-          const structuredData = JSON.parse(structuredDataElement.textContent);
-          structuredData.name = "BLONSKYI";
-          structuredData.url = canonicalUrl;
-          structuredData.sameAs = Object.values(data.links || {}).filter(
-            (value) => typeof value === "string" &&
-              (value.startsWith("https://") || value.startsWith("http://"))
-          );
-          structuredDataElement.textContent = JSON.stringify(structuredData);
-        } catch (schemaError) {
-          console.error("BLONSKYI: не вдалося оновити структуровані дані.", schemaError);
-        }
-      }
+      // Keep the curated JSON-LD graph static. CMS social links may include
+      // tracks, donations and contact URLs, which are not artist identity profiles.
 
       console.info("BLONSKYI: контент завантажено.");
     } catch (error) {
