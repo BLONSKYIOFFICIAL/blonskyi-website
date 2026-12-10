@@ -61,6 +61,7 @@ for (const file of htmlFiles) {
 
   for (const reference of references) {
     if (!reference || /^(?:https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(reference)) continue;
+    if (reference === "#") continue;
     if (reference.startsWith("#")) {
       const anchor = reference.slice(1);
       if (!idSet.has(anchor) && !(file === "index.html" && knownFutureIds.has(anchor))) {
