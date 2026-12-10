@@ -1653,3 +1653,63 @@ a:focus-visible,button:focus-visible{outline:3px solid #91bfff;outline-offset:4p
 @media(prefers-reduced-motion:reduce) {
   #press .press-list a { transition:none; }
 }
+
+
+/* BLONSKYI public identity profiles */
+.identity-section {
+  padding:clamp(68px,9vw,132px) 5vw;
+  color:#f3f0eb;
+  background:linear-gradient(145deg,#15221e 0%,#101722 72%);
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.identity-inner { width:min(1320px,100%); margin-inline:auto; }
+.identity-section .section-label { color:#c7ccd4; margin-bottom:clamp(28px,5vw,58px); }
+.identity-heading { display:grid; grid-template-columns:1.2fr .8fr; align-items:end; gap:clamp(24px,6vw,80px); }
+.identity-heading h2 { max-width:850px; margin:14px 0 0; font-size:clamp(2.5rem,6.5vw,6rem); line-height:.98; letter-spacing:-.065em; }
+.identity-heading h2 em { font-family:"Playfair Display",serif; font-weight:500; color:#b8c5d8; }
+.identity-intro { max-width:440px; margin:0 0 5px; color:#c7ccd4; font-size:clamp(1rem,1.5vw,1.15rem); }
+.identity-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:clamp(32px,5vw,60px); }
+.identity-card {
+  display:grid; grid-template-columns:58px minmax(0,1fr) 40px; align-items:center; gap:20px;
+  min-width:0; min-height:172px; padding:clamp(20px,3vw,32px);
+  border:1px solid rgba(184,197,216,.24); border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  box-shadow:0 12px 34px rgba(0,0,0,.12);
+  transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
+}
+.identity-card:hover { transform:translateY(-4px); border-color:rgba(184,197,216,.65); background:rgba(255,255,255,.085); box-shadow:0 18px 40px rgba(0,0,0,.2); }
+.identity-card-icon { display:grid; place-items:center; width:58px; height:58px; border:1px solid rgba(184,197,216,.36); border-radius:16px; color:#c5d5e9; background:rgba(184,197,216,.08); }
+.identity-card-icon svg { width:27px; height:27px; }
+.identity-card-copy { display:flex; flex-direction:column; align-items:flex-start; gap:7px; min-width:0; }
+.identity-card-copy .eyebrow { font-size:.63rem; color:#b8c5d8; overflow-wrap:anywhere; }
+.identity-card-copy strong { font-size:clamp(1.2rem,2vw,1.55rem); line-height:1.2; }
+.identity-card-copy small { color:#c7ccd4; font-size:.88rem; line-height:1.55; }
+.identity-card-arrow { display:grid; place-items:center; width:40px; height:40px; border:1px solid rgba(184,197,216,.38); border-radius:50%; color:#dce5ef; font-size:1.2rem; transition:transform .2s ease,background .2s ease; }
+.identity-card:hover .identity-card-arrow { transform:translate(2px,-2px); background:rgba(184,197,216,.14); }
+.identity-note { max-width:900px; margin:24px 0 0; padding:16px 18px; border-left:2px solid #b8c5d8; background:rgba(255,255,255,.035); color:#bfc8d1; font-size:.84rem; line-height:1.65; }
+.identity-note strong { color:#f3f0eb; }
+.identity-card:focus-visible,
+.button:focus-visible,
+button:focus-visible,
+a:focus-visible { outline:3px solid #b8c5d8; outline-offset:4px; }
+.button { justify-content:center; gap:10px; min-height:46px; border:1px solid transparent; cursor:pointer; }
+.button:active,.identity-card:active,.social-card:active { transform:translateY(0) scale(.985); }
+.button svg,.social-icon svg { display:block; width:1.2em; height:1.2em; flex:0 0 auto; }
+button:disabled,.button[aria-disabled="true"] { opacity:.48; cursor:not-allowed; pointer-events:none; }
+@media(max-width:800px) {
+  .identity-heading { grid-template-columns:1fr; gap:18px; }
+  .identity-intro { max-width:620px; }
+  .identity-grid { grid-template-columns:1fr; }
+  .identity-card { min-height:148px; }
+}
+@media(max-width:520px) {
+  .identity-section { padding:64px 20px; }
+  .identity-card { grid-template-columns:46px minmax(0,1fr) 34px; gap:13px; padding:18px 15px; }
+  .identity-card-icon { width:46px; height:46px; border-radius:13px; }
+  .identity-card-icon svg { width:23px; height:23px; }
+  .identity-card-arrow { width:34px; height:34px; }
+  .identity-card-copy small { font-size:.82rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .identity-card,.identity-card-arrow,.button { transition:none; }
+}
