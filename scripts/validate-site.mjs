@@ -86,7 +86,12 @@ for (const file of htmlFiles) {
 const homepage = readFileSync("index.html", "utf8");
 const schemaNodes = [];
 for (const [, source] of homepage.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
-  collectSchemaNodes(JSON.parse(source.trim()), schemaNodes);
+  const root = JSON.parse(source.trim());
+  if (Array.isArray(root["@graph"]) &&
+      Object.keys(root).some((key) => !["@context", "@graph"].includes(key))) {
+    fail("Homepage JSON-LD graph root must not contain stray entity properties");
+  }
+  collectSchemaNodes(root, schemaNodes);
 }
 
 const videos = schemaNodes.filter(({ types }) => types.includes("VideoObject"));
