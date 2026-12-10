@@ -56,7 +56,7 @@ for (const file of htmlFiles) {
   }
 
   const idSet = new Set(ids);
-  const references = [...html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)]
+  const references = [...html.matchAll(/\s(?:href|src)=["']([^"']+)["']/gi)]
     .map((match) => match[1].trim());
 
   for (const reference of references) {
