@@ -107,7 +107,13 @@ if (!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2
 if (!/^https:\/\/img\.youtube\.com\/vi\/LkoqJX8izeA\//.test(video.thumbnailUrl)) {
   fail("VideoObject thumbnail must match the official YouTube video");
 }
-if (!video.creator || video.creator.name !== "Павло Блонський") {\n  fail("VideoObject must identify the video creator");\n}\nif (video.contentUrl) {\n  fail("Do not use the YouTube watch page as contentUrl; use embedUrl unless a direct video file is hosted");\n}\nif (!/^https:\/\/www\.youtube-nocookie\.com\/embed\/LkoqJX8izeA(?:[?]|$)/.test(video.embedUrl)) {
+if (!video.creator || video.creator.name !== "Павло Блонський") {
+  fail("VideoObject must identify the video creator");
+}
+if (video.contentUrl) {
+  fail("Do not use the YouTube watch page as contentUrl; use embedUrl unless a direct video file is hosted");
+}
+if (!/^https:\/\/www\.youtube-nocookie\.com\/embed\/LkoqJX8izeA(?:[?]|$)/.test(video.embedUrl)) {
   fail("VideoObject embedUrl must match the visible YouTube player");
 }
 if (!/youtube-nocookie\.com\/embed\/LkoqJX8izeA/.test(homepage)) {
