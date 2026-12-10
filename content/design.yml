@@ -25,6 +25,7 @@ sections:
   gallery: true
   instagram: true
   press: true
+  profiles: true
   next: true
   connect: true
   header: true
@@ -46,6 +47,7 @@ section_order:
   - gallery
   - instagram
   - press
+  - profiles
   - next
   - connect
   - advertising
