@@ -19,7 +19,7 @@
   const cmsSourceSnapshots = new Map();
 
   const loadYaml = async (path) => {
-    const response = await fetch(resolveAsset(path), { cache: "no-store" });
+    const response = await fetch(resolveAsset(path), { cache: "default" });
     if (!response.ok) throw new Error(`Не вдалося завантажити ${path}: ${response.status}`);
     const source = await response.text();
     cmsSourceSnapshots.set(path, source);
@@ -150,6 +150,11 @@
           element.style.display = "none";
           console.error("Не вдалося завантажити зображення:", element.src);
         };
+
+        const imageKey = element.dataset.cmsImage;
+        element.loading = imageKey === "hero" ? "eager" : "lazy";
+        element.decoding = "async";
+        element.fetchPriority = imageKey === "hero" ? "high" : "auto";
 
         const position = getPath(data, element.dataset.cmsImagePosition);
         const positionX = Number.isFinite(Number(position?.x)) ? Math.min(100, Math.max(0, Number(position.x))) : 50;
