@@ -353,6 +353,7 @@ content:
           - { name: gallery, label: "Візуальна галерея", type: boolean }
           - { name: instagram, label: "Стрічка Instagram", type: boolean }
           - { name: press, label: "Публікації в медіа", type: boolean }
+          - { name: profiles, label: "Публічні профілі артиста", type: boolean }
           - { name: next, label: "Що буде далі", type: boolean }
           - { name: connect, label: "Контакти та соцмережі", type: boolean }
           - { name: header, label: "Верхня навігація", type: boolean }
@@ -398,6 +399,7 @@ content:
             - { value: gallery, label: "Візуальна галерея" }
             - { value: instagram, label: "Instagram" }
             - { value: press, label: "Публікації в медіа" }
+            - { value: profiles, label: "Публічні профілі артиста" }
             - { value: next, label: "Що буде далі" }
             - { value: connect, label: "Контакти" }
             - { value: concerts, label: "Концерти" }
