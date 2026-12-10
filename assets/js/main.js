@@ -252,7 +252,7 @@
   const headingScales = ["compact", "balanced", "editorial", "large"];
   const sectionKeys = [
     "hero", "story", "context", "music", "youtube_video", "release_story", "journey",
-    "gallery", "instagram", "press", "next", "connect", "concerts", "tours_ukraine",
+    "gallery", "instagram", "press", "profiles", "next", "connect", "concerts", "tours_ukraine",
     "tours_europe", "advertising", "collaborations"
   ];
   const futureModuleKeys = [
