@@ -22,7 +22,9 @@ jobs:
         with:
           node-version: 20
       - name: Check JavaScript syntax
-        run: node --check assets/js/main.js
+        run: |
+          node --check assets/js/main.js
+          node --check cloudflare/admin-api/src/index.js
       - name: Validate HTML structure and feature wiring
         run: node scripts/validate-site.mjs
       - name: Validate YAML syntax
