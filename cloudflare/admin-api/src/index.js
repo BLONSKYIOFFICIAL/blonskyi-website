@@ -127,6 +127,46 @@ export default {
     if (url.pathname === "/api/v1/status" && request.method === "GET") {
       return json({ ok: true, service: "BLONSKYI Admin API", version: 1 }, 200, headers);
     }
+    if (url.pathname === "/api/v1/publish" && request.method === "POST") {
+      const branch = env.GITHUB_BRANCH || "admin-content-draft";
+      const query = new URLSearchParams({ state: "open", head: env.GITHUB_OWNER + ":" + branch, base: "main" });
+      const existingResponse = await fetch(
+        "https://api.github.com/repos/" + env.GITHUB_OWNER + "/" + env.GITHUB_REPO + "/pulls?" + query,
+        { headers: {
+          "accept": "application/vnd.github+json",
+          "authorization": "Bearer " + env.GITHUB_TOKEN,
+          "x-github-api-version": "2022-11-28",
+          "user-agent": "BLONSKYI-Control-Center"
+        }}
+      );
+      if (!existingResponse.ok) return json({ error: "Could not check publication request", status: existingResponse.status }, 502, headers);
+      const openPulls = await existingResponse.json();
+      if (openPulls.length) {
+        return json({ ok: true, pull_request: openPulls[0].html_url, number: openPulls[0].number, existing: true }, 200, headers);
+      }
+      const createResponse = await fetch(
+        "https://api.github.com/repos/" + env.GITHUB_OWNER + "/" + env.GITHUB_REPO + "/pulls",
+        {
+          method: "POST",
+          headers: {
+            "accept": "application/vnd.github+json",
+            "authorization": "Bearer " + env.GITHUB_TOKEN,
+            "content-type": "application/json",
+            "x-github-api-version": "2022-11-28",
+            "user-agent": "BLONSKYI-Control-Center"
+          },
+          body: JSON.stringify({
+            title: "Оновлення сайту BLONSKYI з Control Center",
+            body: "Автоматично сформований запит на публікацію перевірених змін контенту та дизайну. Перевірте diff перед злиттям.",
+            head: branch,
+            base: "main"
+          })
+        }
+      );
+      const created = await createResponse.json();
+      if (!createResponse.ok) return json({ error: "Could not create publication request", status: createResponse.status }, 502, headers);
+      return json({ ok: true, pull_request: created.html_url, number: created.number, existing: false }, 201, headers);
+    }
     if (url.pathname !== "/api/v1/file") return json({ error: "Not found" }, 404, headers);
     if (request.method === "GET") {
       const path = url.searchParams.get("path");
