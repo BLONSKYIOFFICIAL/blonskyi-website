@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/studio.css">
-  <script src="assets/js/studio.js" defer></script>
+  <link rel="stylesheet" href="assets/css/studio.css?v=20261211-live-preview">
+  <script src="assets/js/studio.js?v=20261211-live-preview" defer></script>
 </head>
 <body>
   <header class="studio-header">
@@ -100,16 +100,15 @@
           </div>
           <span class="live-indicator">LIVE</span>
         </div>
-        <div class="site-preview" id="site-preview">
-          <div class="preview-nav"><span class="preview-logo">BLONSKYI<span>®</span></span><span class="preview-menu">МУЗИКА　 ІСТОРІЯ　 КОНТАКТИ</span></div>
-          <div class="preview-hero">
-            <div class="preview-copy"><p class="preview-eyebrow">УКРАЇНСЬКИЙ НЕЗАЛЕЖНИЙ АРТИСТ</p><h3>BLONSKYI</h3><p class="preview-subtitle">Музика. Історія.<br>Шлях, який триває.</p><span class="preview-cta">СЛУХАТИ МУЗИКУ ↗</span></div>
-            <div class="preview-art"><span>AFTER<br>MIDNIGHT</span><small>VISUAL IDENTITY / 2026</small></div>
+        <div class="preview-toolbar" aria-label="Розмір попереднього перегляду">
+          <span>РЕАЛЬНИЙ САЙТ · ЖИВИЙ КОНТЕНТ</span>
+          <div class="preview-device-controls">
+            <button type="button" class="device-button active" data-preview-width="100%" aria-pressed="true">Desktop</button>
+            <button type="button" class="device-button" data-preview-width="390px" aria-pressed="false">Mobile</button>
           </div>
-          <div class="preview-light">
-            <p class="preview-eyebrow">01 / THE STORY</p><h4>Це більше,<br><em>ніж просто музика.</em></h4><p>Особисті історії, моменти й рішення, що стають частиною звучання.</p>
-          </div>
-          <div class="preview-surface"><p class="preview-eyebrow">02 / THE NEXT CHAPTER</p><h4>Історія триває.</h4><span>Нові релізи. Нові зустрічі. Нові сенси.</span></div>
+        </div>
+        <div class="site-preview-frame" id="site-preview-frame">
+          <iframe id="live-site-preview" title="Актуальний сайт BLONSKYI — попередній перегляд" src="./?studio_preview=1" loading="eager"></iframe>
         </div>
         <div class="preview-legend"><span><i class="legend-dark"></i>Темна тема</span><span><i class="legend-light"></i>Світлий блок</span><span><i class="legend-accent"></i>Акцент</span></div>
       </aside>
