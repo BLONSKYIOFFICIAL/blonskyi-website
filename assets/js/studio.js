@@ -57,10 +57,7 @@
     if(!frame || !frame.contentWindow) return;
     frame.contentWindow.postMessage({
       type:"BLONSKYI_STUDIO_PREVIEW",
-      colors:state.colors,
-      bodyFont:"DM Sans",
-      displayFont:"Playfair Display",
-      baseSize:"17px"
+      colors:state.colors
     }, window.location.origin);
   }
 
