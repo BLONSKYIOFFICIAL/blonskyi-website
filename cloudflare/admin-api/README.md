@@ -24,7 +24,8 @@
 
 - `GET /api/v1/status` — стан сервісу (потребує Access JWT).
 - `GET /api/v1/file?path=content/design.yml` — прочитати YAML і SHA.
-- `PUT /api/v1/file` — JSON `{ "path": "...", "content": "...", "sha": "..." }`.
+- `PUT /api/v1/file` — JSON `{ "path": "...", "content": "...", "sha": "..." }`; writes go to the isolated `admin-content-draft` branch.
+- `POST /api/v1/publish` — creates or returns a pull request from `admin-content-draft` to `main`; it does not merge automatically. Review the diff and merge explicitly.
 
 ## Важливо
 
