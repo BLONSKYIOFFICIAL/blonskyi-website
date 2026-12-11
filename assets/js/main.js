@@ -249,6 +249,31 @@
   const safeColor = (value, fallback) =>
     typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
 
+  // Secure, temporary theme bridge for the same-origin Visual Studio iframe.
+  // It changes only the preview document and never writes to the published YAML.
+  window.addEventListener("message", (event) => {
+    if (event.origin !== window.location.origin || event.source !== window.parent) return;
+    const message = event.data;
+    if (!message || message.type !== "BLONSKYI_STUDIO_PREVIEW") return;
+    const root = document.documentElement;
+    const colors = message.colors || {};
+    const map = {
+      background: "--site-bg", surface: "--site-surface", text: "--site-text",
+      accent: "--site-accent", light_background: "--site-light-bg",
+      light_text: "--site-light-text", muted: "--site-muted"
+    };
+    Object.entries(map).forEach(([key, variable]) => {
+      if (typeof colors[key] === "string" && /^#[0-9a-f]{6}$/i.test(colors[key])) {
+        root.style.setProperty(variable, colors[key]);
+      }
+    });
+    if (typeof message.bodyFont === "string") root.style.setProperty("--site-body-font", '"' + message.bodyFont + '", sans-serif');
+    if (typeof message.displayFont === "string") root.style.setProperty("--site-display-font", '"' + message.displayFont + '", serif');
+    if (typeof message.baseSize === "string" && /^(14|15|16|17|18|20)px$/.test(message.baseSize)) {
+      root.style.setProperty("--site-base-size", message.baseSize);
+    }
+  });
+
   const applyPalette = (design, root) => {
     const selected = palettes[design.palette] || palettes.midnight;
     const useCustom = design.custom_colors_enabled === true || design.palette === "custom";
