@@ -153,7 +153,7 @@
     });
   });
   $("reset-button").addEventListener("click",()=>{
-    state.palette="lavender";
+    state.palette="electric";
     state.colors={...state.original};
     state.selected="accent";
     $("copy-status").textContent="Повернуто початкову лавандову палітру.";
