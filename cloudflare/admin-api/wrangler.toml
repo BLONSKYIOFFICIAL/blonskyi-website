@@ -1,0 +1,12 @@
+name = "blonskyi-admin-api"
+main = "src/index.js"
+compatibility_date = "2026-12-11"
+workers_dev = true
+
+[vars]
+GITHUB_OWNER = "BLONSKYIOFFICIAL"
+GITHUB_REPO = "blonskyi-website"
+GITHUB_BRANCH = "main"
+ACCESS_TEAM_DOMAIN = "REPLACE_WITH_YOUR_TEAM.cloudflareaccess.com"
+ACCESS_AUD = "REPLACE_WITH_ACCESS_APPLICATION_AUD"
+ALLOWED_ORIGINS = "https://blonskyipavlo.online"
