@@ -14,7 +14,7 @@
 ## Перед запуском
 
 1. Додати домен до Cloudflare та ввімкнути DNS proxy для окремого піддомену адмінки/API, якщо він буде прив'язаний до custom hostname.
-2. У Cloudflare Zero Trust створити Self-hosted Access application для Worker. У Allow policy дозволити лише власну адресу електронної пошти адміністратора. Увімкнути одноразовий PIN або Google IdP.
+2. У Cloudflare Zero Trust створити Self-hosted Access application для Worker. У Allow policy вибрати Include → Emails і вказати лише `pavlobasimon@icloud.com` (не `Email domain`, бо це дозволило б усіх користувачів домену). Для входу можна ввімкнути Email OTP; не додавайте інші адреси чи загальні правила `Everyone`.
 3. У Worker variables задати фактичні `ACCESS_TEAM_DOMAIN` і `ACCESS_AUD` із конфігурації Access. Не залишати значення REPLACE.
 4. Додати Worker Secret `GITHUB_TOKEN`: fine-grained PAT лише для репозиторію BLONSKYIOFFICIAL/blonskyi-website, з мінімальним дозволом Contents: Read and write. Не використовувати classic PAT із широкими правами.
 5. Додати GitHub Actions secrets `CLOUDFLARE_API_TOKEN` (тільки Workers Scripts: Edit для потрібного акаунта) та `CLOUDFLARE_ACCOUNT_ID`.
