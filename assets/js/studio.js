@@ -17,10 +17,10 @@
   };
 
   const state = {
-    palette:"lavender",
+    palette:"electric",
     selected:"accent",
-    colors:{...presets.lavender},
-    original:{...presets.lavender}
+    colors:{...presets.electric},
+    original:{...presets.electric}
   };
 
   const $ = (id) => document.getElementById(id);
@@ -51,6 +51,15 @@
     return rgbToHex({r:(rgb[0]+m)*255,g:(rgb[1]+m)*255,b:(rgb[2]+m)*255});
   };
   const validHex = (value) => /^#[0-9a-f]{6}$/i.test(value);
+
+  function syncLivePreview(){
+    const frame=$("live-site-preview");
+    if(!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage({
+      type:"BLONSKYI_STUDIO_PREVIEW",
+      colors:state.colors
+    }, window.location.origin);
+  }
 
   function applyPreview(){
     const c=state.colors;
@@ -86,6 +95,7 @@
     $("hue-value").textContent=hsl.h+"°";
     $("saturation-value").textContent=hsl.s+"%";
     $("lightness-value").textContent=hsl.l+"%";
+    syncLivePreview();
   }
 
   function markCustom(){
@@ -101,9 +111,10 @@
   }
 
   function exportYaml(){
+    const isCustom=state.palette==="custom";
     const lines=[
-      "palette: custom",
-      "custom_colors_enabled: true",
+      "palette: "+(isCustom?"custom":state.palette),
+      "custom_colors_enabled: "+(isCustom?"true":"false"),
       "colors:",
       ...Object.entries(state.colors).map(([key,value])=>"  "+key+": \""+value.toUpperCase()+"\"")
     ];
@@ -139,10 +150,10 @@
     });
   });
   $("reset-button").addEventListener("click",()=>{
-    state.palette="lavender";
+    state.palette="electric";
     state.colors={...state.original};
     state.selected="accent";
-    $("copy-status").textContent="Повернуто початкову лавандову палітру.";
+    $("copy-status").textContent="Повернуто початкову палітру Electric.";
     applyPreview();
   });
   $("copy-button").addEventListener("click",async()=>{
@@ -157,6 +168,19 @@
       const copied=document.execCommand("copy");area.remove();
       $("copy-status").textContent=copied?"Налаштування скопійовано. Перенеси їх у Pages CMS.":"Браузер заблокував копіювання. Виділи HEX-коди вручну.";
     }
+  });
+
+  const frame=$("live-site-preview");
+  if(frame) frame.addEventListener("load",syncLivePreview);
+  document.querySelectorAll("[data-preview-width]").forEach((button)=>{
+    button.addEventListener("click",()=>{
+      document.querySelectorAll("[data-preview-width]").forEach((item)=>{
+        const active=item===button;
+        item.classList.toggle("active",active);
+        item.setAttribute("aria-pressed",String(active));
+      });
+      if(frame) frame.style.width=button.dataset.previewWidth;
+    });
   });
 
   applyPreview();
